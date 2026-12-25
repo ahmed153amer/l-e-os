@@ -108,8 +108,7 @@ else
 fi
 
 # Pass optional Adwaita removal flag into chroot hook environment
-mkdir -p config/environment.chroot
-cat > config/environment.chroot/l-e-os-build.env <<EOF
+cat > config/environment.chroot <<EOF
 LEOS_PROFILE=$PROFILE
 LEOS_REMOVE_ADWAITA=$REMOVE_ADWAITA
 EOF

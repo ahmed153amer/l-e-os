@@ -10,7 +10,7 @@
 *.tar.gz
 
 # Generated build state
-config/environment.chroot/l-e-os-build.env
+config/environment.chroot
 
 # Python / OS noise
 __pycache__/
