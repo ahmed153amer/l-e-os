@@ -1,0 +1,34 @@
+#!/bin/sh
+set -e
+
+echo "==> [L-E-OS] 0900: Slimming root filesystem for 4 GB ROM target..."
+
+# 1. Strip docs, manpages, info, lintian overrides (keep copyrights)
+find /usr/share/doc -depth -type f ! -name 'copyright' -delete 2>/dev/null || true
+find /usr/share/doc -empty -type d -delete 2>/dev/null || true
+rm -rf /usr/share/man/* /usr/share/groff/* /usr/share/info/* /usr/share/lintian/* /usr/share/linda/* 2>/dev/null || true
+
+# 2. Strip non-English locales (keep en*, C, locale.alias)
+if [ -d /usr/share/locale ]; then
+    find /usr/share/locale -mindepth 1 -maxdepth 1 \
+        ! -name 'en*' ! -name 'C' ! -name 'locale.alias' -exec rm -rf {} + 2>/dev/null || true
+fi
+
+# 3. Clean APT caches, partial files, and temporary logs
+apt-get autoremove --purge -y || true
+apt-get clean || true
+rm -rf /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/* /var/lib/apt/lists/* 2>/dev/null || true
+rm -rf /var/log/*.log /var/log/apt/* /tmp/* /var/tmp/* 2>/dev/null || true
+
+# 4. Print build size report so the builder sees exact 4 GB ROM headroom
+echo "=================================================================="
+echo "  L-E-OS ROOTFS SIZE REPORT (Uncompressed inside Chroot)"
+echo "=================================================================="
+du -sh /usr /lib /var /etc /boot 2>/dev/null || true
+echo "  --- Highlighted components ---"
+for p in /usr/lib/firefox-esr /usr/lib/chromium /usr/share/icons /usr/share/backgrounds/l-e-os /usr/share/lxqt; do
+    [ -e "$p" ] && du -sh "$p" 2>/dev/null || true
+done
+echo "  Total rootfs (excl. /proc,/sys,/dev):"
+du -sh --exclude=/proc --exclude=/sys --exclude=/dev / 2>/dev/null || true
+echo "=================================================================="

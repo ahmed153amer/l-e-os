@@ -1,0 +1,5 @@
+# L-E-OS FULL Browser Profile (user requested JS browsers: Chromium + Firefox ESR)
+# WARNING: Combined uncompressed disk usage is ~748 MB (~301 MB Firefox ESR + ~447 MB Chromium).
+# Run only ONE browser at a time on 1 GB RAM hardware.
+firefox-esr
+chromium

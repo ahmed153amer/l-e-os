@@ -1,0 +1,35 @@
+# L-E-OS Base System — Debian 13 (trixie) amd64
+# Strictly curated with --apt-recommends false for 1 GB RAM / 4 GB ROM
+
+linux-image-amd64
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+dbus
+dbus-x11
+sudo
+locales
+tzdata
+ca-certificates
+curl
+wget
+git
+xz-utils
+zstd
+squashfs-tools
+zram-tools
+network-manager
+wpasupplicant
+iproute2
+iputils-ping
+pciutils
+usbutils
+nano
+less
+htop
+bash-completion
+plymouth
+plymouth-themes
+# Minimal free firmware (add firmware-linux-nonfree only if specific Wi-Fi/GPU needs it)
+firmware-linux-free

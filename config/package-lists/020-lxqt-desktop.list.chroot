@@ -1,0 +1,54 @@
+# L-E-OS Desktop — LXQt Core + Openbox + KDE-Plasma Theme + LightDM
+#Lean X11 stack (~230-340 MB idle RAM) without LibreOffice/task-lxqt-desktop bloat
+
+xserver-xorg-core
+xserver-xorg-video-fbdev
+xserver-xorg-video-vesa
+xserver-xorg-video-intel
+xserver-xorg-video-amdgpu
+xserver-xorg-input-libinput
+xinit
+x11-xserver-utils
+
+# Display Manager (custom L-E-OS background + logo, no .face clutter)
+lightdm
+lightdm-gtk-greeter
+
+# Window Manager & LXQt Core (Debian 13 trixie provides LXQt 2.1 / Qt6)
+openbox
+lxqt-core
+lxqt-themes
+lxqt-panel
+lxqt-session
+lxqt-runner
+lxqt-config
+lxqt-powermanagement
+lxqt-notificationd
+lxqt-policykit
+lxqt-globalkeys
+pcmanfm-qt
+qterminal
+featherpad
+lxqt-archiver
+lximage-qt
+screengrab
+lxqt-sudo
+
+# Audio (minimal PipeWire stack; swap with alsa-utils only if ultra-minimal needed)
+pipewire
+wireplumber
+pipewire-pulse
+pavucontrol-qt
+
+# Fonts (compact Latin + monospace coverage)
+fonts-dejavu-core
+fonts-liberation2
+fontconfig
+
+# Minimal utilities for icon cache & GTK/Qt polish
+gtk-update-icon-cache
+libgtk-3-0t64
+librsvg2-common
+xdg-utils
+xdg-user-dirs
+shared-mime-info

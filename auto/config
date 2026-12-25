@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+
+# L-E-OS live-build configuration for Debian 13 (trixie) amd64
+# NOTE: Debian 13 dropped official native 32-bit (i386) kernel & installer support.
+# Target hardware: 64-bit (amd64) PCs with 1 GB RAM and 4 GB ROM/storage.
+
+INSTALLER_MODE="${LEOS_INSTALLER:-false}"
+
+lb config noauto \
+    --mode debian \
+    --distribution trixie \
+    --parent-distribution trixie \
+    --architecture amd64 \
+    --archive-areas "main contrib non-free-firmware" \
+    --binary-images iso-hybrid \
+    --bootloaders "syslinux,grub-efi" \
+    --apt-recommends false \
+    --apt-indices false \
+    --apt-options "--yes --no-install-recommends" \
+    --cache true \
+    --cache-packages true \
+    --chroot-squashfs-compression-type xz \
+    --memtest none \
+    --win32-loader false \
+    --debian-installer "$INSTALLER_MODE" \
+    --iso-application "L-E-OS" \
+    --iso-publisher "L-E-OS Project" \
+    --iso-volume "L-E-OS_1.0_AMD64" \
+    --image-name "live-image-amd64" \
+    --linux-flavours "amd64" \
+    --bootappend-live "boot=live components quiet splash locales=en_US.UTF-8 keyboard-layouts=us username=leos user-fullname=L-E-OS hostname=l-e-os" \
+    "${@}"

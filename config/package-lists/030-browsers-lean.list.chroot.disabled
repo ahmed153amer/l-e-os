@@ -1,0 +1,3 @@
+# L-E-OS LEAN Browser Profile (recommended for tight 4 GB writable installs)
+# Saves ~447 MB uncompressed disk compared to full profile.
+firefox-esr

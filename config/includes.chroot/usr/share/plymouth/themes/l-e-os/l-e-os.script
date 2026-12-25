@@ -1,0 +1,318 @@
+# L-E-OS Plymouth Boot Theme
+# Real systemd/kernel status parser + indeterminate sliding loading bar (no 1-100%).
+# Matte dark #0c121c background, minimal RAM/CPU overhead for 1 GB RAM / 4 GB ROM.
+
+Window.SetBackgroundTopColor(0.047, 0.071, 0.110);
+Window.SetBackgroundBottomColor(0.047, 0.071, 0.110);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+cx = screen_w / 2;
+cy = screen_h / 2;
+
+# 1. L-E-OS emblem (subtle fade-in)
+logo_image = Image("logo.png");
+logo_sprite = Sprite(logo_image);
+logo_sprite.SetX(cx - logo_image.GetWidth() / 2);
+logo_sprite.SetY(cy - logo_image.GetHeight() - 10);
+logo_sprite.SetZ(10);
+logo_sprite.SetOpacity(0);
+
+# 2. Clean wordmark
+wm_image = Image("wordmark.png");
+wm_sprite = Sprite(wm_image);
+wm_sprite.SetX(cx - wm_image.GetWidth() / 2);
+wm_sprite.SetY(cy + 8);
+wm_sprite.SetZ(10);
+wm_sprite.SetOpacity(0);
+
+# 3. Indeterminate loading bar (240x3 track + smoothly sweeping 72px cyan segment)
+track_image = Image("progress_bg.png");
+track_w = track_image.GetWidth();
+track_h = track_image.GetHeight();
+track_x = cx - track_w / 2;
+track_y = wm_sprite.GetY() + wm_image.GetHeight() + 34;
+
+track_sprite = Sprite(track_image);
+track_sprite.SetPosition(track_x, track_y, 10);
+track_sprite.SetOpacity(0);
+
+bar_image = Image("progress_bar.png");
+bar_seg_w = 72;
+bar_sprite = Sprite();
+bar_sprite.SetPosition(track_x, track_y, 11);
+bar_sprite.SetOpacity(0);
+
+# 4. Live service status line (Starting <service>... / <service> Started.)
+status_sprite = Sprite();
+status_sprite.SetZ(12);
+status_sprite.SetOpacity(0);
+
+# --- String helpers (Plymouth Script has no built-in Length/StartsWith) ---
+fun StringLength(s) {
+    idx = 0;
+    str = String(s);
+    while (str.CharAt(idx)) {
+        idx++;
+    }
+    return idx;
+}
+
+fun Trim(s) {
+    str = String(s);
+    len = StringLength(str);
+    start = 0;
+    while (start < len && (str.CharAt(start) == " " || str.CharAt(start) == "\t" || str.CharAt(start) == "\n")) {
+        start++;
+    }
+    end = len;
+    while (end > start && (str.CharAt(end - 1) == " " || str.CharAt(end - 1) == "\t" || str.CharAt(end - 1) == "\n")) {
+        end--;
+    }
+    if (end <= start) {
+        return "";
+    }
+    return str.SubString(start, end);
+}
+
+fun StartsWith(s, prefix) {
+    str = String(s);
+    pre = String(prefix);
+    plen = StringLength(pre);
+    if (StringLength(str) < plen) {
+        return 0;
+    }
+    return str.SubString(0, plen) == pre;
+}
+
+fun EndsWith(s, suffix) {
+    str = String(s);
+    suf = String(suffix);
+    slen = StringLength(str);
+    xlen = StringLength(suf);
+    if (slen < xlen) {
+        return 0;
+    }
+    return str.SubString(slen - xlen, slen) == suf;
+}
+
+fun StripTrailingDots(s) {
+    str = Trim(s);
+    len = StringLength(str);
+    while (len > 0 && str.CharAt(len - 1) == ".") {
+        len--;
+    }
+    if (len <= 0) {
+        return "";
+    }
+    return str.SubString(0, len);
+}
+
+fun CleanServiceName(raw) {
+    name = Trim(raw);
+    if (EndsWith(name, ".service")) {
+        name = name.SubString(0, StringLength(name) - 8);
+    }
+    name = StripTrailingDots(name);
+    return name;
+}
+
+fun SetStatusText(text, r, g, b) {
+    if (text == "") {
+        status_sprite.SetOpacity(0);
+        return;
+    }
+    img = Image.Text(text, r, g, b, 1, "Liberation Mono 9");
+    status_sprite.SetImage(img);
+    status_sprite.SetX(cx - img.GetWidth() / 2);
+    status_sprite.SetY(track_y + 22);
+    status_sprite.SetOpacity(fade);
+}
+
+# Format real systemd/kernel status messages into:
+#   "Starting <service>..."   while activating
+#   "<service> Started."      after OK / Started
+#   "<service> Failed."       on failure
+fun FormatBootStatus(raw) {
+    t = Trim(raw);
+    if (t == "") {
+        return;
+    }
+
+    # Skip Plymouth internal mode keywords
+    if (t == "normal" || t == "boot" || t == "shutdown") {
+        return;
+    }
+
+    # Strip leading "[  OK  ]" or "[OK]" tag if present
+    is_ok = 0;
+    is_fail = 0;
+    if (StartsWith(t, "[  OK  ]")) {
+        is_ok = 1;
+        t = Trim(t.SubString(8, StringLength(t)));
+    } else if (StartsWith(t, "[OK]")) {
+        is_ok = 1;
+        t = Trim(t.SubString(4, StringLength(t)));
+    } else if (StartsWith(t, "OK ")) {
+        is_ok = 1;
+        t = Trim(t.SubString(3, StringLength(t)));
+    } else if (StartsWith(t, "[FAILED]")) {
+        is_fail = 1;
+        t = Trim(t.SubString(8, StringLength(t)));
+    } else if (StartsWith(t, "FAILED ")) {
+        is_fail = 1;
+        t = Trim(t.SubString(7, StringLength(t)));
+    }
+
+    if (is_fail == 1) {
+        if (StartsWith(t, "Failed to start ")) {
+            t = t.SubString(16, StringLength(t));
+        }
+        svc = CleanServiceName(t);
+        if (svc != "") {
+            SetStatusText(svc + " Failed.", 0.94, 0.45, 0.45);
+        }
+        return;
+    }
+
+    # Kernel/systemd confirmed OK / Started -> "<service> Started."
+    if (is_ok == 1 || StartsWith(t, "Started ")) {
+        if (StartsWith(t, "Started ")) {
+            t = t.SubString(8, StringLength(t));
+        }
+        svc = CleanServiceName(t);
+        if (svc != "") {
+            SetStatusText(svc + " Started.", 0.46, 0.85, 0.66);
+        }
+        return;
+    }
+
+    # Unit starting -> "Starting <service>..."
+    if (StartsWith(t, "Starting ")) {
+        svc = CleanServiceName(t.SubString(9, StringLength(t)));
+        if (svc != "") {
+            SetStatusText("Starting " + svc + "...", 0.58, 0.66, 0.76);
+        }
+        return;
+    }
+
+    # Standalone OK confirming whatever service was last starting
+    if (t == "OK" && current_service != "") {
+        SetStatusText(current_service + " Started.", 0.46, 0.85, 0.66);
+        current_service = "";
+        return;
+    }
+
+    # Raw unit name passed directly (e.g. "NetworkManager.service")
+    if (EndsWith(t, ".service")) {
+        current_service = CleanServiceName(t);
+        SetStatusText("Starting " + current_service + "...", 0.58, 0.66, 0.76);
+        return;
+    }
+
+    # Fallback: show any other concise kernel/plymouth message cleanly
+    SetStatusText(t, 0.58, 0.66, 0.76);
+}
+
+# --- Animation state ---
+fade = 0.0;
+phase = 0.0;
+mode = "boot";
+current_service = "";
+
+fun refresh_callback() {
+    # Smooth ~0.4s fade-in on boot
+    if (mode == "boot" && fade < 1.0) {
+        fade = Math.Clamp(fade + 0.05, 0.0, 1.0);
+        logo_sprite.SetOpacity(fade);
+        wm_sprite.SetOpacity(fade);
+        track_sprite.SetOpacity(fade);
+        bar_sprite.SetOpacity(fade);
+        status_sprite.SetOpacity(fade);
+    }
+
+    if (mode != "boot") {
+        return;
+    }
+
+    # Indeterminate left-to-right loading sweep (clipped cleanly to track bounds)
+    phase = phase + 0.015;
+    if (phase >= 1.0) {
+        phase = phase - 1.0;
+    }
+
+    # Smooth ease-in-out curve over travel range [-bar_seg_w, track_w]
+    eased = phase * phase * (3.0 - 2.0 * phase);
+    seg_left = -bar_seg_w + eased * (track_w + bar_seg_w);
+    seg_right = seg_left + bar_seg_w;
+
+    vis_left = Math.Clamp(seg_left, 0, track_w);
+    vis_right = Math.Clamp(seg_right, 0, track_w);
+    vis_w = Math.Int(vis_right - vis_left);
+
+    if (vis_w >= 1) {
+        bar_sprite.SetImage(bar_image.Scale(vis_w, track_h));
+        bar_sprite.SetPosition(track_x + Math.Int(vis_left), track_y, 11);
+        bar_sprite.SetOpacity(fade);
+    } else {
+        bar_sprite.SetOpacity(0);
+    }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# Hook BOTH live status channels so real systemd/kernel events always render
+fun update_status_callback(status) {
+    if (StartsWith(Trim(status), "Starting ")) {
+        current_service = CleanServiceName(Trim(status).SubString(9, StringLength(Trim(status))));
+    }
+    FormatBootStatus(status);
+}
+Plymouth.SetUpdateStatusFunction(update_status_callback);
+Plymouth.SetMessageFunction(FormatBootStatus);
+
+# Minimal LUKS / disk passphrase prompt
+prompt_sprite = Sprite();
+prompt_sprite.SetZ(14);
+bullets_sprite = Sprite();
+bullets_sprite.SetZ(14);
+
+fun display_normal_callback() {
+    mode = "boot";
+    prompt_sprite.SetOpacity(0);
+    bullets_sprite.SetOpacity(0);
+    track_sprite.SetOpacity(fade);
+    bar_sprite.SetOpacity(fade);
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+fun display_password_callback(prompt, bullets) {
+    mode = "password";
+    bar_sprite.SetOpacity(0);
+    track_sprite.SetOpacity(0);
+
+    p_img = Image.Text(prompt, 0.93, 0.94, 0.95, 1, "Liberation Sans 10");
+    prompt_sprite.SetImage(p_img);
+    prompt_sprite.SetX(cx - p_img.GetWidth() / 2);
+    prompt_sprite.SetY(track_y - 12);
+    prompt_sprite.SetOpacity(1);
+
+    dots = "";
+    for (i = 0; i < bullets; i++) {
+        dots = dots + "•";
+    }
+    b_img = Image.Text(dots, 0.24, 0.68, 0.91, 1, "Liberation Sans 14");
+    bullets_sprite.SetImage(b_img);
+    bullets_sprite.SetX(cx - b_img.GetWidth() / 2);
+    bullets_sprite.SetY(track_y + 18);
+    bullets_sprite.SetOpacity(1);
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun quit_callback() {
+    logo_sprite.SetOpacity(0);
+    wm_sprite.SetOpacity(0);
+    track_sprite.SetOpacity(0);
+    bar_sprite.SetOpacity(0);
+    status_sprite.SetOpacity(0);
+}
+Plymouth.SetQuitFunction(quit_callback);

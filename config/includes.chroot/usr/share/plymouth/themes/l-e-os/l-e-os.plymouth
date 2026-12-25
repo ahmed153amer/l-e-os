@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=L-E-OS
+Description=L-E-OS (Low-End Operating System) Plasma-inspired lightweight boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/l-e-os
+ScriptFile=/usr/share/plymouth/themes/l-e-os/l-e-os.script

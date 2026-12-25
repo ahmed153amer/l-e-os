@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Static verification suite for the L-E-OS Debian 13 live-build tree."""
+
+import subprocess
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+ERRORS: list[str] = []
+
+
+def check(cond: bool, msg: str) -> None:
+    status = "PASS" if cond else "FAIL"
+    print(f"[{status}] {msg}")
+    if not cond:
+        ERRORS.append(msg)
+
+
+# 1. Shell script syntax checks
+sh_scripts = [
+    ROOT / "build.sh",
+    ROOT / "auto/config",
+    *sorted((ROOT / "config/hooks/normal").glob("*.hook.chroot")),
+]
+for s in sh_scripts:
+    check(s.exists(), f"Exists: {s.relative_to(ROOT)}")
+    if s.exists():
+        interp = "bash" if s.suffix == ".sh" else "sh"
+        res = subprocess.run([interp, "-n", str(s)], capture_output=True, text=True)
+        check(res.returncode == 0, f"Syntax ({interp} -n): {s.relative_to(ROOT)}")
+        if res.returncode != 0:
+            print("   ", res.stderr.strip())
+
+# 2. Key image dimensions & formats
+expected_images = [
+    ("config/bootloaders/isolinux/splash.png", (640, 480)),
+    ("config/bootloaders/grub-pc/splash.png", (1024, 768)),
+    ("config/includes.chroot/usr/share/images/l-e-os/grub-bg.png", (1024, 768)),
+    ("config/includes.chroot/usr/share/backgrounds/l-e-os/leos-plasma.jpg", (1920, 1080)),
+    ("config/includes.chroot/usr/share/backgrounds/l-e-os/lightdm-bg.jpg", (1920, 1080)),
+    ("config/includes.chroot/usr/share/pixmaps/l-e-os-logo.png", (128, 128)),
+    ("config/includes.chroot/usr/share/pixmaps/l-e-os-avatar.png", (128, 128)),
+    ("config/includes.chroot/usr/share/pixmaps/l-e-os-menu.png", (64, 64)),
+    ("config/includes.chroot/usr/share/plymouth/themes/l-e-os/logo.png", (112, 112)),
+    ("config/includes.chroot/usr/share/plymouth/themes/l-e-os/progress_bg.png", (240, 3)),
+    ("config/includes.chroot/usr/share/plymouth/themes/l-e-os/progress_bar.png", (72, 3)),
+]
+for rel, exp_sz in expected_images:
+    p = ROOT / rel
+    check(p.exists(), f"Image exists: {rel}")
+    if p.exists():
+        with Image.open(p) as im:
+            check(im.size == exp_sz, f"Dimensions {exp_sz}: {rel} (got {im.size})")
+
+# 3. Verify Plymouth preview outputs
+check((ROOT / "assets/plymouth-preview.gif").exists(), "Plymouth animated GIF preview exists")
+check((ROOT / "assets/plymouth-preview-strip.png").exists(), "Plymouth keyframe strip exists")
+
+# 4. Ensure no stray .face / .face.icon inside includes.chroot
+stray_faces = list((ROOT / "config/includes.chroot").rglob(".face*"))
+check(len(stray_faces) == 0, f"No .face/.face.icon in includes.chroot (found {len(stray_faces)})")
+
+# 5. Cross-check config files exist
+for rel in [
+    "config/bootloaders/isolinux/isolinux.cfg",
+    "config/bootloaders/isolinux/menu.cfg",
+    "config/bootloaders/isolinux/live.cfg.in",
+    "config/bootloaders/syslinux_common/live.cfg.in",
+    "config/bootloaders/grub-pc/grub.cfg",
+    ".github/workflows/build-iso.yml",
+    "config/includes.chroot/etc/os-release",
+    "config/includes.chroot/etc/lightdm/lightdm-gtk-greeter.conf",
+    "config/includes.chroot/etc/xdg/lxqt/lxqt.conf",
+    "config/includes.chroot/etc/xdg/lxqt/panel.conf",
+    "config/includes.chroot/etc/xdg/pcmanfm-qt/lxqt/settings.conf",
+    "config/includes.chroot/etc/default/zramswap",
+    "config/includes.chroot/etc/sysctl.d/99-l-e-os.conf",
+    "config/includes.chroot/etc/firefox-esr/l-e-os-lowram.js",
+    "config/includes.chroot/etc/chromium.d/99-l-e-os-lowram",
+    "config/includes.chroot/usr/share/plymouth/themes/l-e-os/l-e-os.plymouth",
+    "config/includes.chroot/usr/share/plymouth/themes/l-e-os/l-e-os.script",
+    "config/package-lists/040-tools.list.chroot",
+    "config/includes.chroot/etc/xdg/fastfetch/config.jsonc",
+    "config/includes.chroot/usr/share/fastfetch/l-e-os.txt",
+    "README.md",
+]:
+    check((ROOT / rel).exists(), f"Config present: {rel}")
+
+# 6. Check Plymouth script image references exist
+ply_dir = ROOT / "config/includes.chroot/usr/share/plymouth/themes/l-e-os"
+ply_script = (ply_dir / "l-e-os.script").read_text()
+import re
+for img_name in sorted(set(re.findall(r'Image\("([^"]+)"\)', ply_script))):
+    check((ply_dir / img_name).exists(), f"Plymouth script ref exists: {img_name}")
+
+print(f"\nSummary: {len(ERRORS)} error(s).")
+raise SystemExit(1 if ERRORS else 0)

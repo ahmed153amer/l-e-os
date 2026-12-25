@@ -1,0 +1,31 @@
+# L-E-OS Essential CLI & System Tools (all verified in Debian 13 trixie)
+# Combined footprint: ~25-40 MB uncompressed — comfortably inside 4 GB - 5 GB installed target.
+
+# Requested browsers & system fetch tools
+lynx
+fastfetch
+neowofetch
+
+# Archive tools (requested zip/unzip + 7-Zip support)
+zip
+unzip
+7zip
+tar
+bzip2
+gzip
+
+# Handy ultra-light CLI utilities
+ncdu
+tree
+file
+jq
+rsync
+tmux
+btop
+openssh-client
+dosfstools
+parted
+exfatprogs
+inxi
+lsof
+strace

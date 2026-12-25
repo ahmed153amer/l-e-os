@@ -1,0 +1,24 @@
+label live-leos
+	menu label ^Live L-E-OS (zRAM + KDE-Plasma)
+	menu default
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@
+
+label live-leos-safe
+	menu label Live L-E-OS (^Safe Graphics / nomodeset)
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@ nomodeset xforcevesa
+
+label live-leos-ram
+	menu label Live L-E-OS (Copy to ^RAM - needs 2GB+ RAM)
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@ toram
+
+label live-leos-text
+	menu label Live L-E-OS (^Text Console / Ultra Low-RAM)
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@ systemd.unit=multi-user.target

@@ -1,0 +1,10 @@
+# L-E-OS Chromium low-RAM / 4 GB ROM flags
+# Caps disk & media cache, limits renderer processes to prevent OOM on 1 GB RAM.
+export CHROMIUM_FLAGS="${CHROMIUM_FLAGS:-} \
+  --disable-dev-shm-usage \
+  --disk-cache-size=33554432 \
+  --media-cache-size=16777216 \
+  --renderer-process-limit=2 \
+  --disable-background-networking \
+  --disable-features=TranslateUI \
+  --enable-features=HighEfficiencyModeAvailable"

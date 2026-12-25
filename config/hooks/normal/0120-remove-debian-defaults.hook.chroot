@@ -1,0 +1,99 @@
+#!/bin/sh
+set -e
+
+echo "==> [L-E-OS] 0120: Removing Debian defaults (wallpapers, logos, LightDM bg, .face, non-Qogir icons)..."
+
+REMOVE_ADWAITA="${LEOS_REMOVE_ADWAITA:-0}"
+
+# ------------------------------------------------------------------------------
+# 1. Remove Debian default wallpapers & desktop-base artwork (keep l-e-os only)
+# ------------------------------------------------------------------------------
+for dir in /usr/share/backgrounds /usr/share/wallpapers /usr/share/lightdm/backgrounds; do
+    if [ -d "$dir" ]; then
+        find "$dir" -mindepth 1 -maxdepth 1 ! -name 'l-e-os' -exec rm -rf {} +
+    fi
+done
+
+if [ -d /usr/share/images/desktop-base ]; then
+    rm -rf /usr/share/images/desktop-base/*
+fi
+
+if [ -d /usr/share/desktop-base ]; then
+    rm -rf /usr/share/desktop-base/*
+fi
+
+# Remove LXQt Debian theme/wallpaper leftovers
+rm -rf /usr/share/lxqt/wallpapers/debian* /usr/share/lxqt/themes/debian* 2>/dev/null || true
+rm -rf /usr/share/lxqt/branding/* 2>/dev/null || true
+
+# ------------------------------------------------------------------------------
+# 2. Remove Debian swirl logos & vendor logos (keep l-e-os assets in /usr/share/pixmaps)
+# ------------------------------------------------------------------------------
+rm -f /usr/share/pixmaps/debian*.png /usr/share/pixmaps/debian*.svg /usr/share/pixmaps/debian*.xpm 2>/dev/null || true
+rm -f /usr/share/pixmaps/openlogo*.png /usr/share/pixmaps/openlogo*.svg /usr/share/pixmaps/swirl*.png 2>/dev/null || true
+rm -rf /usr/share/images/vendor-logos/* 2>/dev/null || true
+
+# Clear Debian alternative desktop-background/grub symlinks pointing to removed files
+rm -f /etc/alternatives/desktop-background* /etc/alternatives/desktop-grub* \
+      /etc/alternatives/desktop-login-background* /etc/alternatives/desktop-splash* 2>/dev/null || true
+
+# Point standard Debian wallpaper lookup directly to L-E-OS if any app queries it
+mkdir -p /usr/share/images/desktop-base
+ln -sf /usr/share/backgrounds/l-e-os/leos-plasma.jpg /usr/share/images/desktop-base/desktop-background
+ln -sf /usr/share/backgrounds/l-e-os/lightdm-bg.jpg /usr/share/images/desktop-base/login-background.svg 2>/dev/null || true
+ln -sf /usr/share/images/l-e-os/grub-bg.png /usr/share/images/desktop-base/desktop-grub.png
+
+# ------------------------------------------------------------------------------
+# 3. Remove ALL .face and .face.icon files (skel, root, home, greeters)
+# ------------------------------------------------------------------------------
+find /etc/skel /root /home -maxdepth 3 \( -name '.face' -o -name '.face.icon' \) -delete 2>/dev/null || true
+rm -f /etc/skel/.face /etc/skel/.face.icon /root/.face /root/.face.icon 2>/dev/null || true
+rm -rf /usr/share/lightdm/faces/* /var/lib/AccountsService/icons/* 2>/dev/null || true
+echo "    [OK] Stripped all .face / .face.icon default avatars."
+
+# ------------------------------------------------------------------------------
+# 4. Remove ALL non-Qogir icon themes (preserve Qogir/Qogir-dark + hicolor)
+# ------------------------------------------------------------------------------
+ICON_DIR="/usr/share/icons"
+if [ -d "$ICON_DIR" ]; then
+    for entry in "$ICON_DIR"/*; do
+        [ -e "$entry" ] || continue
+        name="$(basename "$entry")"
+        case "$name" in
+            Qogir|Qogir-dark|Qogir-light|hicolor)
+                # Keep Qogir icons + hicolor (required by XDG Icon Theme Spec & L-E-OS logo)
+                continue
+                ;;
+            Adwaita)
+                if [ "$REMOVE_ADWAITA" = "1" ]; then
+                    rm -rf "$entry"
+                    echo "    [DEL] Removed icon theme: $name (--remove-adwaita)"
+                else
+                    # Strip bulky non-symbolic PNGs to save space, keep tiny symbolic fallback for GTK3/Firefox
+                    find "$entry" -mindepth 1 -maxdepth 1 ! -name 'symbolic' ! -name 'index.theme' ! -name 'icon-theme.cache' -exec rm -rf {} + 2>/dev/null || true
+                    echo "    [SLIM] Kept minimal Adwaita/symbolic fallback for GTK3 dialogs (use --remove-adwaita to drop fully)."
+                fi
+                ;;
+            default)
+                # Keep bare cursor index only if it doesn't hold Debian icons
+                find "$entry" -iname '*debian*' -delete 2>/dev/null || true
+                ;;
+            *)
+                rm -rf "$entry"
+                echo "    [DEL] Removed icon theme: $name"
+                ;;
+        esac
+    done
+fi
+
+# Remove any leftover Debian logo icons inside hicolor
+find /usr/share/icons/hicolor -iname '*debian*' -delete 2>/dev/null || true
+
+# Rebuild icon caches cleanly
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    for d in /usr/share/icons/Qogir-dark /usr/share/icons/Qogir /usr/share/icons/hicolor /usr/share/icons/Adwaita; do
+        [ -d "$d" ] && gtk-update-icon-cache -f -t "$d" 2>/dev/null || true
+    done
+fi
+
+echo "    [OK] Debian debranding complete."

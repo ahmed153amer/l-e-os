@@ -1,0 +1,58 @@
+#!/bin/sh
+set -e
+
+echo "==> [L-E-OS] 0100: Configuring OS identity, Plymouth, LightDM & low-RAM services..."
+
+# Keep /usr/lib/os-release and /etc/os-release synchronized as L-E-OS
+if [ -f /etc/os-release ]; then
+    rm -f /usr/lib/os-release
+    cp /etc/os-release /usr/lib/os-release
+    ln -sf ../usr/lib/os-release /etc/os-release || true
+fi
+
+# Generate en_US.UTF-8 locale only (keeps 4 GB ROM lean)
+if [ -f /etc/locale.gen ]; then
+    sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+    locale-gen || true
+    update-locale LANG=en_US.UTF-8 || true
+fi
+
+# Set L-E-OS as default Plymouth boot splash theme (skip initramfs regen if plymouth absent)
+if command -v plymouth-set-default-theme >/dev/null 2>&1 && [ -f /usr/share/plymouth/themes/l-e-os/l-e-os.plymouth ]; then
+    plymouth-set-default-theme l-e-os || true
+fi
+
+# Ensure LightDM is default display manager
+if [ -x /usr/sbin/lightdm ]; then
+    echo "/usr/sbin/lightdm" > /etc/X11/default-display-manager
+    systemctl enable lightdm.service 2>/dev/null || true
+fi
+
+# Enable zRAM swap for 1 GB RAM systems
+systemctl enable zramswap.service 2>/dev/null || true
+systemctl enable NetworkManager.service 2>/dev/null || true
+
+# Disable unneeded RAM-hungry background services if present
+for svc in bluetooth.service cups.service cups-browsed.service ModemManager.service \
+           avahi-daemon.service avahi-daemon.socket exim4.service cron.service; do
+    if systemctl list-unit-files "$svc" >/dev/null 2>&1; then
+        systemctl disable "$svc" 2>/dev/null || true
+    fi
+done
+
+# Ensure LXQt KDE-Plasma theme exists in Debian 13 lxqt-themes
+if [ -d /usr/share/lxqt/themes/KDE-Plasma ]; then
+    echo "    [OK] Verified /usr/share/lxqt/themes/KDE-Plasma present."
+elif [ -d /usr/share/lxqt/themes/kde-plasma ]; then
+    ln -s /usr/share/lxqt/themes/kde-plasma /usr/share/lxqt/themes/KDE-Plasma
+    echo "    [OK] Aliased kde-plasma -> KDE-Plasma."
+else
+    echo "    [WARN] KDE-Plasma theme folder not found under /usr/share/lxqt/themes/."
+fi
+
+# Add lean-mode Chromium slot cleanup if Chromium is not installed
+if [ ! -f /usr/share/applications/chromium.desktop ] && [ -f /etc/xdg/lxqt/panel.conf ]; then
+    sed -i '/apps\\4\\desktop=\/usr\/share\/applications\/chromium.desktop/d' /etc/xdg/lxqt/panel.conf
+    sed -i 's/apps\\size=4/apps\\size=3/' /etc/xdg/lxqt/panel.conf
+    echo "    [OK] Removed Chromium quicklaunch icon (lean profile)."
+fi

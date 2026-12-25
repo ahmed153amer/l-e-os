@@ -1,0 +1,18 @@
+# live-build generated directories & output images
+/.build/
+/binary/
+/cache/
+/chroot/
+/local/
+*.iso
+*.iso.sha256
+*.log
+*.tar.gz
+
+# Generated build state
+config/environment.chroot/l-e-os-build.env
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
