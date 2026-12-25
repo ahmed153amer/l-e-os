@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install L-E-OS
+GenericName=System Installer
+Comment=Install L-E-OS 1.0 (Debian 13) to your disk
+Exec=pkexec calamares
+Icon=l-e-os-logo
+Terminal=false
+StartupNotify=true
+Categories=Qt;System;
+Keywords=install;calamares;l-e-os;setup;

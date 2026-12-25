@@ -22,9 +22,10 @@ if [ -d /usr/share/desktop-base ]; then
     rm -rf /usr/share/desktop-base/*
 fi
 
-# Remove LXQt Debian theme/wallpaper leftovers
+# Remove LXQt Debian theme/wallpaper leftovers & Debian Calamares branding
 rm -rf /usr/share/lxqt/wallpapers/debian* /usr/share/lxqt/themes/debian* 2>/dev/null || true
 rm -rf /usr/share/lxqt/branding/* 2>/dev/null || true
+rm -rf /usr/share/calamares/branding/debian* 2>/dev/null || true
 
 # ------------------------------------------------------------------------------
 # 2. Remove Debian swirl logos & vendor logos (keep l-e-os assets in /usr/share/pixmaps)

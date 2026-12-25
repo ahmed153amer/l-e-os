@@ -515,6 +515,140 @@ def main() -> None:
     ply_dir = CHROOT / "usr/share/plymouth/themes/l-e-os"
     build_plymouth_assets(logo, ply_dir)
 
+    # 6b. Calamares installer branding assets (logo.png + welcome.png)
+    cal_dir = CHROOT / "etc/calamares/branding/l-e-os"
+    cal_dir.mkdir(parents=True, exist_ok=True)
+    logo.resize((128, 128), Image.Resampling.LANCZOS).save(cal_dir / "logo.png", optimize=True)
+    cw, ch = 480, 260
+    cal_w = Image.new("RGB", (cw, ch), PALETTE["deep_navy"])
+    cd = ImageDraw.Draw(cal_w)
+    em_c = logo.resize((104, 104), Image.Resampling.LANCZOS)
+    cal_w.paste(em_c, ((cw - 104) // 2, 34), em_c)
+    f_ct = load_font("display", 32)
+    f_cs = load_font("regular", 14)
+    ct = "L-E-OS 1.0"
+    cs = "Low-End Operating System  •  Debian 13 (trixie)"
+    ctw = cd.textbbox((0, 0), ct, font=f_ct)[2]
+    csw = cd.textbbox((0, 0), cs, font=f_cs)[2]
+    cd.text(((cw - ctw) // 2, 154), ct, font=f_ct, fill=PALETTE["ice_white"])
+    cd.text(((cw - csw) // 2, 198), cs, font=f_cs, fill=PALETTE["plasma_cyan"])
+    cd.rectangle([0, ch - 3, cw, ch], fill=PALETTE["plasma_cyan"])
+    cal_w.save(cal_dir / "welcome.png", optimize=True)
+
+    # 6c. Calamares slideshow PNGs (800x400 matte dark navy — clean, authentic, no bloat)
+    sw, sh = 800, 400
+    f_sh = load_font("display", 26)
+    f_ss = load_font("regular", 14)
+    f_sb = load_font("bold", 14)
+    f_sm = load_font("mono", 12)
+
+    def new_slide(title: str, subtitle: str) -> tuple[Image.Image, ImageDraw.ImageDraw]:
+        im = Image.new("RGB", (sw, sh), PALETTE["deep_navy"])
+        d = ImageDraw.Draw(im)
+        # Subtle top header bar + L-E-OS mini mark
+        mini = logo.resize((26, 26), Image.Resampling.LANCZOS)
+        im.paste(mini, (36, 24), mini)
+        d.text((72, 29), "L-E-OS 1.0", font=load_font("bold", 14), fill=PALETTE["ice_white"])
+        d.text((sw - 220, 31), "Debian 13 (trixie) amd64", font=load_font("regular", 12), fill=PALETTE["muted_slate"])
+        d.line([36, 62, sw - 36, 62], fill=PALETTE["track_slate"], width=1)
+        d.text((36, 82), title, font=f_sh, fill=PALETTE["ice_white"])
+        d.text((36, 118), subtitle, font=f_ss, fill=PALETTE["plasma_cyan"])
+        d.rectangle([0, sh - 3, sw, sh], fill=PALETTE["plasma_cyan"])
+        return im, d
+
+    # Slide 2: Hardware / 1 GB RAM & 4-5 GB ROM
+    s2, d2 = new_slide("Built for Low-End Hardware", "Tuned for 1 GB RAM PCs and 4–5 GB storage targets.")
+    cards = [
+        ("MEMORY (1 GB RAM)", "zRAM zstd @ 125%  •  vm.swappiness=180", 0.58, PALETTE["plasma_cyan"], "Uses compressed RAM instead of a swap partition"),
+        ("STORAGE (FULL PROFILE)", "~2.0–2.4 GB installed  •  Firefox ESR + Chromium", 0.48, (117, 217, 168), "Leaves ~1.6–2.0 GB free on 4 GB (~2.6–3.0 GB on 5 GB)"),
+        ("STORAGE (LEAN PROFILE)", "~1.55–1.95 GB installed  •  Firefox ESR only", 0.39, PALETTE["plasma_blue"], "Leaves ~2.0–2.4 GB free on 4 GB (~3.0–3.4 GB on 5 GB)"),
+    ]
+    cy = 160
+    for label, detail, frac, col, note in cards:
+        d2.rounded_rectangle([36, cy, sw - 36, cy + 62], radius=5, fill=PALETTE["slate_dark"], outline=PALETTE["track_slate"], width=1)
+        d2.text((54, cy + 11), label, font=f_sb, fill=PALETTE["ice_white"])
+        d2.text((54, cy + 33), note, font=load_font("regular", 12), fill=PALETTE["muted_slate"])
+        d2.text((sw - 405, cy + 12), detail, font=load_font("regular", 12), fill=col)
+        # Clean minimalist bar
+        bx1, by1, bx2, by2 = sw - 405, cy + 38, sw - 54, cy + 44
+        d2.rectangle([bx1, by1, bx2, by2], fill=(34, 48, 68))
+        d2.rectangle([bx1, by1, int(bx1 + (bx2 - bx1) * frac), by2], fill=col)
+        cy += 72
+    s2.save(cal_dir / "slide-hardware.png", optimize=True)
+
+    # Slide 3: LXQt Desktop & Qogir Icons
+    s3, d3 = new_slide("Clean LXQt Desktop", "KDE-Plasma visual theme with Qogir-dark icons and zero Debian bloat.")
+    wp_thumb = center_crop_resize(wall, 370, 208)
+    s3.paste(wp_thumb, (36, 156))
+    # Minimal LXQt panel mockup on bottom of thumbnail
+    d3.rectangle([36, 156 + 188, 36 + 370, 156 + 208], fill=(16, 22, 34))
+    mini_p = logo.resize((14, 14), Image.Resampling.LANCZOS)
+    s3.paste(mini_p, (42, 156 + 191), mini_p)
+    d3.text((370, 156 + 192), "12:00", font=load_font("regular", 10), fill=PALETTE["ice_white"])
+    d3.rectangle([36, 156, 406, 364], outline=PALETTE["plasma_cyan"], width=1)
+    # Right-side bullet list
+    items = [
+        ("Desktop", "LXQt (Qt6) — fast, low idle RAM"),
+        ("Theme", "KDE-Plasma / Breeze-inspired palette"),
+        ("Icons", "Qogir-dark from upstream GitHub"),
+        ("Login", "Default LightDM + custom wave backdrop"),
+        ("Extras", "lxqt-archiver, lximage-qt, screengrab"),
+    ]
+    iy = 166
+    for k, v in items:
+        d3.text((430, iy), k.upper(), font=load_font("bold", 11), fill=PALETTE["plasma_cyan"])
+        d3.text((430, iy + 15), v, font=load_font("regular", 13), fill=PALETTE["ice_white"])
+        iy += 39
+    s3.save(cal_dir / "slide-desktop.png", optimize=True)
+
+    # Slide 4: Browsers & Built-In CLI Tools
+    s4, d4 = new_slide("Essential Tools Included", "Everything needed for daily tasks, archives, and diagnostics — no bloat.")
+    cols = [
+        ("BROWSERS", [
+            "Firefox ESR (full & lean)",
+            "Chromium (full profile)",
+            "lynx (fast terminal browser)",
+        ]),
+        ("SYSTEM INFO & MONITOR", [
+            "fastfetch (custom L-E-OS logo)",
+            "neowofetch (hyfetch suite)",
+            "btop, ncdu, inxi, tree, lsof",
+        ]),
+        ("ARCHIVES & UTILITIES", [
+            "zip, unzip, 7zip, tar, bzip2",
+            "rsync, tmux, jq, file, strace",
+            "openssh-client, parted, exfat",
+        ]),
+    ]
+    cw_box = 228
+    for idx, (heading, lines) in enumerate(cols):
+        bx = 36 + idx * (cw_box + 22)
+        d4.rounded_rectangle([bx, 158, bx + cw_box, 314], radius=5, fill=PALETTE["slate_dark"], outline=PALETTE["track_slate"], width=1)
+        d4.rectangle([bx, 158, bx + cw_box, 161], fill=PALETTE["plasma_cyan"])
+        d4.text((bx + 16, 174), heading, font=load_font("bold", 12), fill=PALETTE["plasma_cyan"])
+        ly = 204
+        for ln in lines:
+            d4.ellipse([bx + 16, ly + 5, bx + 21, ly + 10], fill=(117, 217, 168))
+            d4.text((bx + 29, ly), ln, font=load_font("regular", 12), fill=PALETTE["ice_white"])
+            ly += 30
+    d4.rounded_rectangle([36, 330, sw - 36, 368], radius=4, fill=(18, 28, 44), outline=PALETTE["track_slate"], width=1)
+    d4.text((54, 342), "After installation finishes, Calamares automatically removes itself and live-session files to save disk space.", font=load_font("regular", 12), fill=PALETTE["muted_slate"])
+    s4.save(cal_dir / "slide-tools.png", optimize=True)
+
+    # Save a compact 2x2 preview strip of the slides inside assets/
+    strip_w, strip_h = 840, 440
+    strip = Image.new("RGB", (strip_w, strip_h), (8, 12, 20))
+    for i, im_s in enumerate([
+        cal_w.resize((400, 200), Image.Resampling.LANCZOS),
+        s2.resize((400, 200), Image.Resampling.LANCZOS),
+        s3.resize((400, 200), Image.Resampling.LANCZOS),
+        s4.resize((400, 200), Image.Resampling.LANCZOS),
+    ]):
+        px = 12 + (i % 2) * 416
+        py = 12 + (i // 2) * 212
+        strip.paste(im_s, (px, py))
+    strip.save(ROOT / "assets/calamares-slideshow-preview.png", optimize=True)
+
     # 7. Brand & Asset overview sheet (v1.0)
     build_brand_sheet(wall, ldm_1080, logo, wordmark, iso_splash, grub_splash, ROOT / "assets" / "brand-sheet.png")
 

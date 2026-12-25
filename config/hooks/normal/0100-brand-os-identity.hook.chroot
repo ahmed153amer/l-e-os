@@ -50,6 +50,20 @@ else
     echo "    [WARN] KDE-Plasma theme folder not found under /usr/share/lxqt/themes/."
 fi
 
+# Override upstream calamares.desktop so it uses the L-E-OS logo icon (hide duplicate)
+if [ -f /usr/share/applications/calamares.desktop ]; then
+    sed -i 's/^Icon=.*/Icon=l-e-os-logo/' /usr/share/applications/calamares.desktop
+    sed -i 's/^Name=.*/Name=Install L-E-OS/' /usr/share/applications/calamares.desktop
+    if ! grep -q '^NoDisplay=' /usr/share/applications/calamares.desktop; then
+        echo "NoDisplay=true" >> /usr/share/applications/calamares.desktop
+    fi
+fi
+
+# Make Live desktop installer shortcut executable
+if [ -f /etc/skel/Desktop/install-l-e-os.desktop ]; then
+    chmod +x /etc/skel/Desktop/install-l-e-os.desktop
+fi
+
 # Add lean-mode Chromium slot cleanup if Chromium is not installed
 if [ ! -f /usr/share/applications/chromium.desktop ] && [ -f /etc/xdg/lxqt/panel.conf ]; then
     sed -i '/apps\\4\\desktop=\/usr\/share\/applications\/chromium.desktop/d' /etc/xdg/lxqt/panel.conf

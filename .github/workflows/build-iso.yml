@@ -1,14 +1,18 @@
 name: Build L-E-OS ISO (Debian 13 live-build)
 
 on:
+  push:
+    tags:
+      - "v*"
   workflow_dispatch:
     inputs:
       profile:
-        description: "Browser profile (full = Firefox ESR + Chromium, lean = Firefox ESR only)"
+        description: "Browser profile (full = Firefox ESR + Chromium, lean = Firefox ESR only, both = matrix build)"
         required: true
-        default: "full"
+        default: "both"
         type: choice
         options:
+          - both
           - full
           - lean
       installer:
@@ -22,14 +26,35 @@ on:
         default: false
         type: boolean
 
+permissions:
+  contents: write
+
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      profiles: ${{ steps.set-matrix.outputs.profiles }}
+    steps:
+      - id: set-matrix
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.profile }}" = "both" ]; then
+            echo 'profiles=["full","lean"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'profiles=["${{ inputs.profile }}"]' >> "$GITHUB_OUTPUT"
+          fi
+
   build-iso:
-    name: Build L-E-OS (${{ inputs.profile }})
+    name: Build L-E-OS (${{ matrix.profile }})
+    needs: prepare
     runs-on: ubuntu-latest
     container:
       image: debian:trixie
       options: --privileged
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ${{ fromJson(needs.prepare.outputs.profiles) }}
 
     steps:
       - name: Checkout repository
@@ -61,7 +86,7 @@ jobs:
 
       - name: Build L-E-OS hybrid ISO with live-build
         run: |
-          ARGS="--profile ${{ inputs.profile }} --skip-assets"
+          ARGS="--profile ${{ matrix.profile }} --skip-assets"
           if [ "${{ inputs.installer }}" = "true" ]; then
             ARGS="$ARGS --installer"
           fi
@@ -75,23 +100,65 @@ jobs:
 
       - name: Inspect built ISO metadata & size
         run: |
-          ls -lh L-E-OS-1.0-${{ inputs.profile }}-amd64.hybrid.iso*
-          xorriso -indev L-E-OS-1.0-${{ inputs.profile }}-amd64.hybrid.iso -toc || true
+          ls -lh L-E-OS-1.0-${{ matrix.profile }}-amd64.hybrid.iso*
+          xorriso -indev L-E-OS-1.0-${{ matrix.profile }}-amd64.hybrid.iso -toc || true
 
       - name: Upload ISO + SHA256 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: L-E-OS-1.0-${{ inputs.profile }}-amd64
+          name: L-E-OS-1.0-${{ matrix.profile }}-amd64
           path: |
-            L-E-OS-1.0-${{ inputs.profile }}-amd64.hybrid.iso
-            L-E-OS-1.0-${{ inputs.profile }}-amd64.hybrid.iso.sha256
+            L-E-OS-1.0-${{ matrix.profile }}-amd64.hybrid.iso
+            L-E-OS-1.0-${{ matrix.profile }}-amd64.hybrid.iso.sha256
           retention-days: 14
 
-      - name: Upload build log (on failure or always)
+      - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: L-E-OS-1.0-${{ inputs.profile }}-build-log
-          path: l-e-os-build-${{ inputs.profile }}.log
+          name: L-E-OS-1.0-${{ matrix.profile }}-build-log
+          path: l-e-os-build-${{ matrix.profile }}.log
           if-no-files-found: ignore
           retention-days: 7
+
+  release:
+    name: Publish GitHub Release (${{ github.ref_name }})
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-iso
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built ISO artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          pattern: L-E-OS-*-amd64
+          merge-multiple: true
+
+      - name: List release assets
+        run: ls -lh release-assets/
+
+      - name: Create GitHub Release (marked as Latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: "L-E-OS ${{ github.ref_name }} (Low-End Operating System)"
+          make_latest: "true"
+          generate_release_notes: true
+          body: |
+            ## L-E-OS ${{ github.ref_name }} — Debian 13 (`trixie`) `amd64`
+
+            Lightweight operating system built with Debian `live-build`, tuned for PCs with **1 GB RAM** (`zram` `zstd` 125%) and **4–5 GB ROM/storage**.
+
+            ### Downloads
+            - **`L-E-OS-1.0-full-amd64.hybrid.iso`** — LXQt (`KDE-Plasma` theme) + Qogir-dark icons + **Firefox ESR + Chromium** + CLI tools (`lynx`, `fastfetch`, `neowofetch`, `zip`/`unzip`, `7zip`, `ncdu`, `btop`)
+            - **`L-E-OS-1.0-lean-amd64.hybrid.iso`** — Same desktop & tools with **Firefox ESR only** (saves ~447 MB uncompressed disk space)
+            - SHA256 checksums included for both ISOs.
+
+            ### Notes
+            - Targets **64-bit (`amd64`)** PCs (Debian 13 dropped official native 32-bit `i386` kernel/installer support).
+            - Recommended to boot in **UEFI mode** for the best experience.
+            - On 1 GB RAM machines, run **one GUI browser at a time**.
+            - All build scripts, configs, and custom branding assets are open-source under the **MIT License**.
+          files: |
+            release-assets/*.iso
+            release-assets/*.sha256
