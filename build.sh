@@ -129,7 +129,10 @@ lb build 2>&1 | tee "l-e-os-build-${PROFILE}.log"
 
 ISO_SRC="live-image-amd64.hybrid.iso"
 ISO_DST="L-E-OS-1.0-${PROFILE}-amd64.hybrid.iso"
-if [[ -f "$ISO_SRC" ]]; then
+if [[ ! -f "$ISO_SRC" ]]; then
+    ISO_SRC="$(find . -maxdepth 1 -type f -name '*.hybrid.iso' -printf '%f\n' | sort | head -n 1)"
+fi
+if [[ -n "$ISO_SRC" && -f "$ISO_SRC" ]]; then
     mv "$ISO_SRC" "$ISO_DST"
     SIZE_MB="$(du -m "$ISO_DST" | awk '{print $1}')"
     sha256sum "$ISO_DST" > "${ISO_DST}.sha256"
