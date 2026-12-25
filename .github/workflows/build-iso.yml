@@ -25,6 +25,11 @@ on:
         required: false
         default: false
         type: boolean
+      release_tag:
+        description: "Release tag to publish (for example v1.0; leave empty to skip)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -34,6 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       profiles: ${{ steps.set-matrix.outputs.profiles }}
+      release_tag: ${{ steps.set-matrix.outputs.release_tag }}
     steps:
       - id: set-matrix
         run: |
@@ -41,6 +47,11 @@ jobs:
             echo 'profiles=["full","lean"]' >> "$GITHUB_OUTPUT"
           else
             echo 'profiles=["${{ inputs.profile }}"]' >> "$GITHUB_OUTPUT"
+          fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "release_tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_tag=${{ inputs.release_tag }}" >> "$GITHUB_OUTPUT"
           fi
 
   build-iso:
@@ -122,9 +133,9 @@ jobs:
           retention-days: 7
 
   release:
-    name: Publish GitHub Release (${{ github.ref_name }})
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: build-iso
+    name: Publish GitHub Release (${{ needs.prepare.outputs.release_tag }})
+    if: needs.prepare.outputs.release_tag != ''
+    needs: [prepare, build-iso]
     runs-on: ubuntu-latest
     steps:
       - name: Download built ISO artifacts
@@ -140,12 +151,12 @@ jobs:
       - name: Create GitHub Release (marked as Latest)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
-          name: "L-E-OS ${{ github.ref_name }} (Low-End Operating System)"
+          tag_name: ${{ needs.prepare.outputs.release_tag }}
+          name: "L-E-OS ${{ needs.prepare.outputs.release_tag }} (Low-End Operating System)"
           make_latest: "true"
           generate_release_notes: true
           body: |
-            ## L-E-OS ${{ github.ref_name }} — Debian 13 (`trixie`) `amd64`
+            ## L-E-OS ${{ needs.prepare.outputs.release_tag }} — Debian 13 (`trixie`) `amd64`
 
             Lightweight operating system built with Debian `live-build`, tuned for PCs with **1 GB RAM** (`zram` `zstd` 125%) and **4–5 GB ROM/storage**.
 
