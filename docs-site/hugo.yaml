@@ -1,0 +1,72 @@
+baseURL: "https://ahmed153amer.github.io/l-e-os/guide/"
+title: "L-E-OS Docs"
+enableRobotsTXT: true
+
+module:
+  imports:
+    - path: github.com/imfing/hextra
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: Documentation
+      pageRef: /docs
+      weight: 1
+    - name: Changelog
+      pageRef: /docs/changelog
+      weight: 2
+    - name: Homepage ↗
+      url: "https://ahmed153amer.github.io/l-e-os/"
+      weight: 3
+    - name: Releases ↗
+      url: "https://github.com/ahmed153amer/l-e-os/releases/latest"
+      weight: 4
+    - name: Search
+      weight: 5
+      params:
+        type: search
+    - name: GitHub
+      weight: 6
+      url: "https://github.com/ahmed153amer/l-e-os"
+      params:
+        icon: github
+
+params:
+  description: "Official documentation for L-E-OS (Low-End Operating System) — Debian 13 (trixie) amd64 tuned for 1 GB RAM and 4–5 GB storage."
+
+  navbar:
+    displayTitle: true
+    displayLogo: true
+    logo:
+      path: images/logo.png
+      dark: images/logo.png
+      width: 24
+      height: 24
+    width: wide
+
+  theme:
+    default: dark
+    displayToggle: true
+
+  footer:
+    enable: true
+    displayCopyright: true
+    displayPoweredBy: true
+    width: wide
+
+  editURL:
+    enable: true
+    base: "https://github.com/ahmed153amer/l-e-os/edit/main/docs-site/content"
+
+  search:
+    enable: true
+    type: flexsearch
+
+  page:
+    width: wide

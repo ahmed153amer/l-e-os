@@ -1,0 +1,38 @@
+---
+title: Documentation
+weight: 1
+next: /docs/getting-started
+sidebar:
+  open: true
+---
+
+Welcome to the official **L-E-OS (Low-End Operating System)** documentation.
+
+L-E-OS is a lightweight, open-source Linux distribution based on **Debian 13 (`trixie`) `amd64`**, built reproducibly with Debian `live-build` and tuned specifically for constrained hardware (**1 GB RAM** and **4–5 GB disk space**).
+
+{{< img src="images/brand-sheet.png" alt="L-E-OS v1.1 Brand & Asset Overview" >}}
+
+## Quick Links
+
+{{< cards cols="2" >}}
+  {{< card link="getting-started" title="Getting Started" subtitle="Minimum specs, Full vs Lean profiles, and live credentials." >}}
+  {{< card link="installation" title="Installation Guide" subtitle="QEMU test command, USB flashing, and Calamares 3.3 installer." >}}
+  {{< card link="desktop-and-theme" title="Desktop & Theme" subtitle="LXQt KDE-Plasma, Qogir-Dark icons, Plymouth & LightDM." >}}
+  {{< card link="packages-and-tuning" title="Packages & Low-RAM Tuning" subtitle="zRAM zstd, browser limits, fastfetch & CLI tools." >}}
+  {{< card link="building-from-source" title="Build from Source" subtitle="Local live-build runner & GitHub Actions release pipeline." >}}
+  {{< card link="troubleshooting" title="Troubleshooting" subtitle="Fixes for common VM, BIOS/UEFI GRUB, and theming issues." >}}
+{{< /cards >}}
+
+## Key Facts
+
+| Attribute | Value |
+| :--- | :--- |
+| **Current Release** | **v1.1** |
+| **Base Distribution** | Debian 13 (`trixie`, LTS security updates until June 2030) |
+| **Architecture** | `amd64` (64-bit) |
+| **Target Hardware** | 1 GB RAM • 4–5 GB ROM/storage |
+| **Desktop / Theme** | LXQt (Qt6) + `KDE-Plasma` + `L-E-OS-Plasma` Openbox |
+| **Icon Theme** | `Qogir-Dark` (+ base `Qogir` + `hicolor` fallback) |
+| **Installer** | Calamares 3.3 (hybrid BIOS + UEFI GPT layout) |
+| **Live Session Login** | Username `leos` / Password `live` (auto-login enabled) |
+| **License** | MIT (scripts, configs & custom branding assets) |

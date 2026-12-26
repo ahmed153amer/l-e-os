@@ -48,10 +48,11 @@
       var pre = box ? box.querySelector("pre") : null;
       if (!pre) return;
       var text = pre.textContent.trim();
+      var label = btn.querySelector("span") || btn;
       var done = function () {
-        var orig = btn.textContent;
-        btn.textContent = "Copied";
-        setTimeout(function () { btn.textContent = orig; }, 1400);
+        var orig = label.textContent;
+        label.textContent = "Copied";
+        setTimeout(function () { label.textContent = orig; }, 1400);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(function () {});

@@ -16,3 +16,6 @@ config/environment.chroot
 __pycache__/
 *.pyc
 .DS_Store
+docs-site/public/
+docs-site/resources/
+_site/

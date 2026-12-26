@@ -58,9 +58,11 @@
         <a href="#specs" class="text-sm font-medium text-leos-muted transition hover:text-leos-text">Specs</a>
         <a href="#changelog" class="text-sm font-medium text-leos-muted transition hover:text-leos-text">v1.1 Notes</a>
         <a href="#quickstart" class="text-sm font-medium text-leos-muted transition hover:text-leos-text">Quick Start</a>
+        <a href="guide/" class="text-sm font-medium text-leos-muted transition hover:text-leos-text">Docs</a>
         <a href="https://github.com/ahmed153amer/l-e-os" target="_blank" rel="noopener" class="text-sm font-medium text-leos-muted transition hover:text-leos-text">GitHub</a>
         <a href="https://github.com/ahmed153amer/l-e-os/releases/latest" target="_blank" rel="noopener"
-           class="inline-flex items-center justify-center rounded-md bg-leos-cyan px-3.5 py-1.5 text-sm font-semibold text-[#08121f] transition hover:bg-leos-hover">
+           class="inline-flex items-center justify-center gap-2 rounded-md bg-leos-cyan px-3.5 py-1.5 text-sm font-semibold text-[#08121f] transition hover:bg-leos-hover">
+          <img src="assets/icons/run-dark.svg" alt="" class="h-4 w-4">
           Get ISO
         </a>
       </nav>
@@ -96,11 +98,13 @@
 
           <div class="mb-7 flex flex-wrap gap-3">
             <a href="#downloads"
-               class="inline-flex items-center justify-center rounded-md bg-leos-cyan px-5 py-2.5 text-sm font-semibold text-[#08121f] transition hover:bg-leos-hover">
+               class="inline-flex items-center justify-center gap-2 rounded-md bg-leos-cyan px-5 py-2.5 text-sm font-semibold text-[#08121f] transition hover:bg-leos-hover">
+              <img src="assets/icons/download-folder.svg" alt="" class="h-4 w-4">
               Download L-E-OS v1.1
             </a>
             <a href="https://github.com/ahmed153amer/l-e-os" target="_blank" rel="noopener"
-               class="inline-flex items-center justify-center rounded-md border border-leos-strong bg-leos-panel/80 px-5 py-2.5 text-sm font-semibold text-leos-text transition hover:border-leos-cyan">
+               class="inline-flex items-center justify-center gap-2 rounded-md border border-leos-strong bg-leos-panel/80 px-5 py-2.5 text-sm font-semibold text-leos-text transition hover:border-leos-cyan">
+              <img src="assets/icons/folder.svg" alt="" class="h-4 w-4">
               View Source on GitHub
             </a>
           </div>
@@ -113,7 +117,7 @@
           </div>
         </div>
 
-        <!-- Frameless boot preview image (no fake window chrome) -->
+        <!-- Frameless boot preview image -->
         <figure class="lg:col-span-5">
           <img src="assets/plymouth-preview.gif"
                alt="L-E-OS Plymouth boot animation preview with real systemd status messages and indeterminate progress bar"
@@ -127,24 +131,36 @@
       </div>
     </section>
 
-    <!-- Key Metrics -->
+    <!-- Key Metrics (with real Qogir icons) -->
     <section class="border-b border-leos-border py-10">
       <div class="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-lg border border-leos-border bg-leos-surface p-5">
-          <div class="font-mono text-2xl font-bold text-leos-text">1 GB RAM</div>
-          <div class="mt-1 text-xs text-leos-muted">zRAM zstd @ 125% • swappiness=180</div>
+        <div class="flex items-start gap-3.5 rounded-lg border border-leos-border bg-leos-surface p-5">
+          <img src="assets/icons/ram.svg" alt="" class="mt-0.5 h-9 w-9 shrink-0">
+          <div>
+            <div class="font-mono text-xl font-bold text-leos-text">1 GB RAM</div>
+            <div class="mt-0.5 text-xs text-leos-muted">zRAM zstd @ 125% • swappiness=180</div>
+          </div>
         </div>
-        <div class="rounded-lg border border-leos-border bg-leos-surface p-5">
-          <div class="font-mono text-2xl font-bold text-leos-text">1.55–2.4 GB</div>
-          <div class="mt-1 text-xs text-leos-muted">Installed footprint (lean / full)</div>
+        <div class="flex items-start gap-3.5 rounded-lg border border-leos-border bg-leos-surface p-5">
+          <img src="assets/icons/storage.svg" alt="" class="mt-0.5 h-9 w-9 shrink-0">
+          <div>
+            <div class="font-mono text-xl font-bold text-leos-text">1.55–2.4 GB</div>
+            <div class="mt-0.5 text-xs text-leos-muted">Installed footprint (lean / full)</div>
+          </div>
         </div>
-        <div class="rounded-lg border border-leos-border bg-leos-surface p-5">
-          <div class="font-mono text-2xl font-bold text-leos-text">LXQt + Qogir</div>
-          <div class="mt-1 text-xs text-leos-muted">KDE-Plasma theme • Qogir-Dark icons</div>
+        <div class="flex items-start gap-3.5 rounded-lg border border-leos-border bg-leos-surface p-5">
+          <img src="assets/icons/desktop.svg" alt="" class="mt-0.5 h-9 w-9 shrink-0">
+          <div>
+            <div class="font-mono text-xl font-bold text-leos-text">LXQt + Qogir</div>
+            <div class="mt-0.5 text-xs text-leos-muted">KDE-Plasma theme • Qogir-Dark</div>
+          </div>
         </div>
-        <div class="rounded-lg border border-leos-border bg-leos-surface p-5">
-          <div class="font-mono text-2xl font-bold text-leos-text">BIOS + UEFI</div>
-          <div class="mt-1 text-xs text-leos-muted">Calamares 3.3 hybrid installer</div>
+        <div class="flex items-start gap-3.5 rounded-lg border border-leos-border bg-leos-surface p-5">
+          <img src="assets/icons/installer.svg" alt="" class="mt-0.5 h-9 w-9 shrink-0">
+          <div>
+            <div class="font-mono text-xl font-bold text-leos-text">BIOS + UEFI</div>
+            <div class="mt-0.5 text-xs text-leos-muted">Calamares 3.3 hybrid installer</div>
+          </div>
         </div>
       </div>
     </section>
@@ -162,7 +178,13 @@
           <!-- Full -->
           <article class="flex flex-col gap-4 rounded-lg border border-leos-cyan border-t-2 bg-leos-surface p-7">
             <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl font-bold text-white">L-E-OS 1.1 Full</h3>
+              <div class="flex items-center gap-3">
+                <div class="flex -space-x-2">
+                  <img src="assets/icons/firefox.svg" alt="Firefox ESR" class="h-8 w-8">
+                  <img src="assets/icons/chromium.svg" alt="Chromium" class="h-8 w-8">
+                </div>
+                <h3 class="text-xl font-bold text-white">L-E-OS 1.1 Full</h3>
+              </div>
               <span class="whitespace-nowrap rounded-full border border-leos-cyan/40 bg-leos-cyan/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-leos-cyan">Recommended</span>
             </div>
             <p class="text-sm text-leos-muted">
@@ -178,7 +200,8 @@
             </ul>
             <div class="mt-auto pt-2">
               <a href="https://github.com/ahmed153amer/l-e-os/releases/latest" target="_blank" rel="noopener"
-                 class="inline-flex w-full items-center justify-center rounded-md bg-leos-cyan px-4 py-2.5 text-sm font-semibold text-[#08121f] transition hover:bg-leos-hover">
+                 class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-leos-cyan px-4 py-2.5 text-sm font-semibold text-[#08121f] transition hover:bg-leos-hover">
+                <img src="assets/icons/run-dark.svg" alt="" class="h-4 w-4">
                 Download Full ISO (GitHub Releases)
               </a>
             </div>
@@ -187,7 +210,10 @@
           <!-- Lean -->
           <article class="flex flex-col gap-4 rounded-lg border border-leos-border bg-leos-surface p-7">
             <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl font-bold text-white">L-E-OS 1.1 Lean</h3>
+              <div class="flex items-center gap-3">
+                <img src="assets/icons/firefox.svg" alt="Firefox ESR" class="h-8 w-8">
+                <h3 class="text-xl font-bold text-white">L-E-OS 1.1 Lean</h3>
+              </div>
               <span class="whitespace-nowrap rounded-full border border-leos-mint/40 bg-leos-mint/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-leos-mint">Smallest Footprint</span>
             </div>
             <p class="text-sm text-leos-muted">
@@ -203,7 +229,8 @@
             </ul>
             <div class="mt-auto pt-2">
               <a href="https://github.com/ahmed153amer/l-e-os/releases/latest" target="_blank" rel="noopener"
-                 class="inline-flex w-full items-center justify-center rounded-md border border-leos-strong bg-leos-panel px-4 py-2.5 text-sm font-semibold text-leos-text transition hover:border-leos-cyan">
+                 class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-leos-strong bg-leos-panel px-4 py-2.5 text-sm font-semibold text-leos-text transition hover:border-leos-cyan">
+                <img src="assets/icons/run-light.svg" alt="" class="h-4 w-4">
                 Download Lean ISO (GitHub Releases)
               </a>
             </div>
@@ -282,6 +309,68 @@
             </figcaption>
           </figure>
         </div>
+
+        <!-- Live Qogir-Dark Icon Set Preview -->
+        <div class="mt-10 rounded-lg border border-leos-border bg-leos-surface p-6">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <img src="assets/icons/icons.svg" alt="" class="h-6 w-6">
+              <h3 class="text-base font-bold text-white">Real Qogir Icon Theme Preview</h3>
+            </div>
+            <a href="https://github.com/vinceliuice/Qogir-icon-theme" target="_blank" rel="noopener"
+               class="font-mono text-xs text-leos-cyan hover:text-leos-hover">vinceliuice/Qogir-icon-theme →</a>
+          </div>
+          <div class="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/desktop.svg" alt="Desktop" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">computer</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/folder.svg" alt="Files" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">folder</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/terminal.svg" alt="Terminal" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">terminal</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/firefox.svg" alt="Firefox ESR" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">firefox</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/chromium.svg" alt="Chromium" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">chromium</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/archive.svg" alt="Archiver" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">archiver</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/installer.svg" alt="Installer" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">installer</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/theme.svg" alt="Theme" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">theme</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/ram.svg" alt="Memory" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">memory</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/storage.svg" alt="Storage" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">disk</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/usb.svg" alt="USB" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">usb</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 rounded-md border border-leos-border bg-leos-panel/50 p-3">
+              <img src="assets/icons/lock.svg" alt="Lock Screen" class="h-9 w-9">
+              <span class="font-mono text-[11px] text-leos-muted">lock</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -296,7 +385,10 @@
 
         <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
           <div class="rounded-lg border border-leos-border bg-leos-surface p-5">
-            <h3 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-leos-cyan">Desktop &amp; Theme</h3>
+            <div class="mb-3 flex items-center gap-2.5">
+              <img src="assets/icons/theme.svg" alt="" class="h-6 w-6">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-leos-cyan">Desktop &amp; Theme</h3>
+            </div>
             <ul class="space-y-2 text-sm text-leos-muted">
               <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">lxqt-core</code> + <code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">openbox</code> (Qt6)</li>
               <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">KDE-Plasma</code> LXQt theme</li>
@@ -308,7 +400,10 @@
           </div>
 
           <div class="rounded-lg border border-leos-border bg-leos-surface p-5">
-            <h3 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-leos-cyan">Low-RAM &amp; Storage</h3>
+            <div class="mb-3 flex items-center gap-2.5">
+              <img src="assets/icons/ram.svg" alt="" class="h-6 w-6">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-leos-cyan">Low-RAM &amp; Storage</h3>
+            </div>
             <ul class="space-y-2 text-sm text-leos-muted">
               <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">zram-tools</code> (<code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">zstd</code>, 125% RAM)</li>
               <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">vm.swappiness=180</code> tuning</li>
@@ -320,7 +415,10 @@
           </div>
 
           <div class="rounded-lg border border-leos-border bg-leos-surface p-5">
-            <h3 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-leos-cyan">CLI &amp; Utilities</h3>
+            <div class="mb-3 flex items-center gap-2.5">
+              <img src="assets/icons/archive.svg" alt="" class="h-6 w-6">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-leos-cyan">CLI &amp; Utilities</h3>
+            </div>
             <ul class="space-y-2 text-sm text-leos-muted">
               <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">fastfetch</code> (custom L-E-OS ASCII logo)</li>
               <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">neowofetch</code> (<code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">hyfetch</code> suite)</li>
@@ -389,42 +487,57 @@
         </div>
 
         <div class="space-y-3">
-          <div class="grid grid-cols-1 gap-3 rounded-lg border border-leos-border bg-leos-surface px-5 py-4 sm:grid-cols-[110px_1fr] sm:items-start">
-            <span class="w-fit rounded-full border border-leos-mint/40 bg-leos-mint/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-leos-mint">ICONS</span>
+          <div class="flex items-start gap-4 rounded-lg border border-leos-border bg-leos-surface px-5 py-4">
+            <img src="assets/icons/icons.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
             <div>
-              <strong class="text-leos-text">Fixed missing desktop &amp; panel icons (<code class="font-mono text-xs">Qogir-Dark</code>)</strong>
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="text-leos-text">Fixed missing desktop &amp; panel icons (<code class="font-mono text-xs">Qogir-Dark</code>)</strong>
+                <span class="rounded-full border border-leos-mint/40 bg-leos-mint/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-leos-mint">ICONS</span>
+              </div>
               <p class="mt-1 text-sm text-leos-muted">Installed both <code class="font-mono text-xs text-leos-text">Qogir</code> (base symlink target) and <code class="font-mono text-xs text-leos-text">Qogir-Dark</code> (capital <code class="font-mono text-xs text-leos-text">D</code>), updated the debranding whitelist so it isn't deleted, and corrected <code class="font-mono text-xs text-leos-text">lxqt.conf</code>, <code class="font-mono text-xs text-leos-text">session.conf</code>, <code class="font-mono text-xs text-leos-text">pcmanfm-qt</code>, and GTK3 configs.</p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-3 rounded-lg border border-leos-border bg-leos-surface px-5 py-4 sm:grid-cols-[110px_1fr] sm:items-start">
-            <span class="w-fit rounded-full border border-leos-cyan/40 bg-leos-cyan/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-leos-cyan">THEMING</span>
+          <div class="flex items-start gap-4 rounded-lg border border-leos-border bg-leos-surface px-5 py-4">
+            <img src="assets/icons/theme.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
             <div>
-              <strong class="text-leos-text">New flat dark Openbox theme &amp; cleaned-up taskbar</strong>
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="text-leos-text">New flat dark Openbox theme &amp; cleaned-up taskbar</strong>
+                <span class="rounded-full border border-leos-cyan/40 bg-leos-cyan/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-leos-cyan">THEMING</span>
+              </div>
               <p class="mt-1 text-sm text-leos-muted">Added <code class="font-mono text-xs text-leos-text">L-E-OS-Plasma</code> window decorations (replacing the silver default titlebars), removed the hardcoded pure-black panel override so <code class="font-mono text-xs text-leos-text">KDE-Plasma</code> styles the 38 px taskbar, added an expanding spacer, and pinned tray, volume, clock, and Show Desktop cleanly to the right.</p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-3 rounded-lg border border-leos-border bg-leos-surface px-5 py-4 sm:grid-cols-[110px_1fr] sm:items-start">
-            <span class="w-fit rounded-full border border-leos-cyan/40 bg-leos-cyan/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-leos-cyan">INSTALLER</span>
+          <div class="flex items-start gap-4 rounded-lg border border-leos-border bg-leos-surface px-5 py-4">
+            <img src="assets/icons/installer.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
             <div>
-              <strong class="text-leos-text">Fixed Calamares 3.3 sidebar colors</strong>
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="text-leos-text">Fixed Calamares 3.3 sidebar colors</strong>
+                <span class="rounded-full border border-leos-cyan/40 bg-leos-cyan/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-leos-cyan">INSTALLER</span>
+              </div>
               <p class="mt-1 text-sm text-leos-muted">Migrated <code class="font-mono text-xs text-leos-text">branding.desc</code> to Calamares 3.3’s CapitalCase style keys (<code class="font-mono text-xs text-leos-text">SidebarBackground</code>, <code class="font-mono text-xs text-leos-text">SidebarTextCurrent</code>, etc.) and added <code class="font-mono text-xs text-leos-text">stylesheet.qss</code> to replace the solid black sidebar with Deep Navy <code class="font-mono text-xs text-leos-text">#0e1726</code> + Cyan <code class="font-mono text-xs text-leos-text">#3daee9</code>.</p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-3 rounded-lg border border-leos-border bg-leos-surface px-5 py-4 sm:grid-cols-[110px_1fr] sm:items-start">
-            <span class="w-fit rounded-full border border-leos-mint/40 bg-leos-mint/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-leos-mint">BOOTLOADER</span>
+          <div class="flex items-start gap-4 rounded-lg border border-leos-border bg-leos-surface px-5 py-4">
+            <img src="assets/icons/storage.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
             <div>
-              <strong class="text-leos-text">Fixed BIOS <code class="font-mono text-xs">grub-install</code> failure (exit code 1)</strong>
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="text-leos-text">Fixed BIOS <code class="font-mono text-xs">grub-install</code> failure (exit code 1)</strong>
+                <span class="rounded-full border border-leos-mint/40 bg-leos-mint/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-leos-mint">BOOTLOADER</span>
+              </div>
               <p class="mt-1 text-sm text-leos-muted">Enabled <code class="font-mono text-xs text-leos-text">createHybridBootloaderLayout: true</code> in Calamares <code class="font-mono text-xs text-leos-text">partition.conf</code> (8 MiB <code class="font-mono text-xs text-leos-text">bios_grub</code> + 250 MiB ESP on GPT) and added <code class="font-mono text-xs text-leos-text">grub-common</code> + <code class="font-mono text-xs text-leos-text">os-prober</code> so both Legacy BIOS and UEFI installations succeed reliably.</p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-3 rounded-lg border border-leos-border bg-leos-surface px-5 py-4 sm:grid-cols-[110px_1fr] sm:items-start">
-            <span class="w-fit rounded-full border border-leos-strong bg-leos-panel px-2.5 py-0.5 font-mono text-[11px] font-semibold text-leos-muted">LIVE LOGIN</span>
+          <div class="flex items-start gap-4 rounded-lg border border-leos-border bg-leos-surface px-5 py-4">
+            <img src="assets/icons/lock.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
             <div>
-              <strong class="text-leos-text">Verified <code class="font-mono text-xs">live-config</code> user creation &amp; LightDM ordering</strong>
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="text-leos-text">Verified <code class="font-mono text-xs">live-config</code> user creation &amp; LightDM ordering</strong>
+                <span class="rounded-full border border-leos-strong bg-leos-panel px-2 py-0.5 font-mono text-[10px] font-semibold text-leos-muted">LIVE LOGIN</span>
+              </div>
               <p class="mt-1 text-sm text-leos-muted">Included <code class="font-mono text-xs text-leos-text">user-setup</code>, <code class="font-mono text-xs text-leos-text">live-tools</code>, <code class="font-mono text-xs text-leos-text">keyboard-configuration</code>, and <code class="font-mono text-xs text-leos-text">accountsservice</code>, plus a systemd drop-in ensuring LightDM waits for <code class="font-mono text-xs text-leos-text">live-config.service</code> (auto-login as <code class="font-mono text-xs text-leos-text">leos</code> / password <code class="font-mono text-xs text-leos-text">live</code>).</p>
             </div>
           </div>
@@ -443,15 +556,18 @@
 
         <div class="mb-4 flex flex-wrap gap-2">
           <button type="button" data-tab="qemu"
-                  class="tab-btn rounded-md border border-leos-cyan bg-leos-cyan/10 px-3.5 py-2 text-sm font-semibold text-leos-cyan transition">
+                  class="tab-btn inline-flex items-center gap-2 rounded-md border border-leos-cyan bg-leos-cyan/10 px-3.5 py-2 text-sm font-semibold text-leos-cyan transition">
+            <img src="assets/icons/desktop.svg" alt="" class="h-4 w-4">
             Test in QEMU (1 GB RAM)
           </button>
           <button type="button" data-tab="usb"
-                  class="tab-btn rounded-md border border-leos-border bg-leos-surface px-3.5 py-2 text-sm font-semibold text-leos-muted transition hover:text-leos-text">
+                  class="tab-btn inline-flex items-center gap-2 rounded-md border border-leos-border bg-leos-surface px-3.5 py-2 text-sm font-semibold text-leos-muted transition hover:text-leos-text">
+            <img src="assets/icons/usb.svg" alt="" class="h-4 w-4">
             Flash to USB (Linux)
           </button>
           <button type="button" data-tab="build"
-                  class="tab-btn rounded-md border border-leos-border bg-leos-surface px-3.5 py-2 text-sm font-semibold text-leos-muted transition hover:text-leos-text">
+                  class="tab-btn inline-flex items-center gap-2 rounded-md border border-leos-border bg-leos-surface px-3.5 py-2 text-sm font-semibold text-leos-muted transition hover:text-leos-text">
+            <img src="assets/icons/terminal.svg" alt="" class="h-4 w-4">
             Build from Source
           </button>
         </div>
@@ -460,7 +576,9 @@
           <div class="code-box overflow-hidden rounded-lg border border-leos-border bg-leos-code">
             <div class="flex items-center justify-between border-b border-leos-border bg-leos-surface px-4 py-2 font-mono text-xs text-leos-muted">
               <span>bash • 1 GB RAM, 4 GB virtual disk</span>
-              <button type="button" class="copy-btn rounded border border-leos-strong bg-leos-panel px-2.5 py-1 font-mono text-[11px] text-leos-text transition hover:border-leos-cyan hover:text-leos-cyan">Copy</button>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 rounded border border-leos-strong bg-leos-panel px-2.5 py-1 font-mono text-[11px] text-leos-text transition hover:border-leos-cyan hover:text-leos-cyan">
+                <img src="assets/icons/copy.svg" alt="" class="h-3.5 w-3.5"><span>Copy</span>
+              </button>
             </div>
             <pre class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-[#d8e5f5]">qemu-img create -f qcow2 leos-disk.qcow2 4G
 
@@ -475,7 +593,9 @@ qemu-system-x86_64 -enable-kvm -cpu host -m 1024 -smp 2 \
           <div class="code-box overflow-hidden rounded-lg border border-leos-border bg-leos-code">
             <div class="flex items-center justify-between border-b border-leos-border bg-leos-surface px-4 py-2 font-mono text-xs text-leos-muted">
               <span>bash • replace /dev/sdX with your USB drive</span>
-              <button type="button" class="copy-btn rounded border border-leos-strong bg-leos-panel px-2.5 py-1 font-mono text-[11px] text-leos-text transition hover:border-leos-cyan hover:text-leos-cyan">Copy</button>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 rounded border border-leos-strong bg-leos-panel px-2.5 py-1 font-mono text-[11px] text-leos-text transition hover:border-leos-cyan hover:text-leos-cyan">
+                <img src="assets/icons/copy.svg" alt="" class="h-3.5 w-3.5"><span>Copy</span>
+              </button>
             </div>
             <pre class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-[#d8e5f5]">sha256sum -c L-E-OS-1.1-full-amd64.hybrid.iso.sha256
 sudo dd if=L-E-OS-1.1-full-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync</pre>
@@ -486,7 +606,9 @@ sudo dd if=L-E-OS-1.1-full-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress of
           <div class="code-box overflow-hidden rounded-lg border border-leos-border bg-leos-code">
             <div class="flex items-center justify-between border-b border-leos-border bg-leos-surface px-4 py-2 font-mono text-xs text-leos-muted">
               <span>bash • Debian 13 (trixie) host</span>
-              <button type="button" class="copy-btn rounded border border-leos-strong bg-leos-panel px-2.5 py-1 font-mono text-[11px] text-leos-text transition hover:border-leos-cyan hover:text-leos-cyan">Copy</button>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 rounded border border-leos-strong bg-leos-panel px-2.5 py-1 font-mono text-[11px] text-leos-text transition hover:border-leos-cyan hover:text-leos-cyan">
+                <img src="assets/icons/copy.svg" alt="" class="h-3.5 w-3.5"><span>Copy</span>
+              </button>
             </div>
             <pre class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-[#d8e5f5]">git clone https://github.com/ahmed153amer/l-e-os.git
 cd l-e-os
@@ -505,7 +627,7 @@ sudo ./build.sh --profile full   # or --profile lean</pre>
       <div>
         <strong class="text-leos-text">L-E-OS 1.1</strong> — Low-End Operating System • Open-source under the
         <a href="https://github.com/ahmed153amer/l-e-os/blob/main/LICENSE" target="_blank" rel="noopener" class="text-leos-cyan hover:text-leos-hover">MIT License</a>.
-        Upstream Debian, LXQt, Qogir, and browser packages retain their respective licenses.
+        Upstream Debian, LXQt, <a href="https://github.com/vinceliuice/Qogir-icon-theme" target="_blank" rel="noopener" class="text-leos-cyan hover:text-leos-hover">Qogir Icons</a>, and browser packages retain their respective licenses.
       </div>
       <div class="flex flex-wrap gap-5">
         <a href="https://github.com/ahmed153amer/l-e-os" target="_blank" rel="noopener" class="hover:text-leos-cyan">Source</a>
