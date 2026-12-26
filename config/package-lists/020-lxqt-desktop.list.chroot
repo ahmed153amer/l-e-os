@@ -10,9 +10,10 @@ xserver-xorg-input-libinput
 xinit
 x11-xserver-utils
 
-# Display Manager (custom L-E-OS background + logo, no .face clutter)
+# Display Manager (default LightDM GTK Greeter + custom L-E-OS background)
 lightdm
 lightdm-gtk-greeter
+accountsservice
 
 # Window Manager & LXQt Core (Debian 13 trixie provides LXQt 2.1 / Qt6)
 openbox

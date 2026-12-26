@@ -166,6 +166,7 @@ jobs:
             - SHA256 checksums included for both ISOs.
 
             ### Notes
+            - **Live Login:** username `leos` / password `live` (auto-login enabled on Live session).
             - Targets **64-bit (`amd64`)** PCs (Debian 13 dropped official native 32-bit `i386` kernel/installer support).
             - Recommended to boot in **UEFI mode** for the best experience.
             - On 1 GB RAM machines, run **one GUI browser at a time**.

@@ -23,6 +23,7 @@ Built with Debian `live-build`, with all custom branding assets, bootloader spla
 - **Archives:** `zip`, `unzip`, `7zip`, `tar`, `bzip2`, `gzip`, `lxqt-archiver`
 - **Desktop & CLI utilities:** `lximage-qt`, `screengrab`, `lxqt-sudo`, `ncdu` (great for watching 4–5 GB disk usage!), `tree`, `file`, `jq`, `rsync`, `tmux`, `openssh-client`, `parted`, `dosfstools`, `exfatprogs`
 - **Live Installer:** **Calamares 3.3** (`050-calamares.list.chroot`, ~11.1 MB installed) branded with the **L-E-OS logo** on the desktop shortcut, app menu, window icon, and slideshow (`requiredStorage: 3.5 GB`, `requiredRam: 0.75 GB`, default `ext4` + no swap partition since `zram` is active). Automatically removes `calamares`, `live-*`, and live desktop shortcuts after installation.
+- **Live session credentials:** Username **`leos`** / Password **`live`** (`user-setup`, `live-tools`, `keyboard-configuration`, and `accountsservice` included so LightDM lists `leos` cleanly and auto-login completes after `live-config.service`).
 3. **1 GB RAM reality:**
    - Idle desktop (LXQt Core + Openbox + LightDM + NetworkManager): ~230–340 MB RAM.
    - `zram-tools` (`zstd`, `PERCENT=125`, `vm.swappiness=180`) provides ~1.7–2.2 GB effective compressed memory.

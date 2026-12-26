@@ -5,6 +5,9 @@ linux-image-amd64
 live-boot
 live-config
 live-config-systemd
+live-tools
+user-setup
+keyboard-configuration
 systemd-sysv
 dbus
 dbus-x11
