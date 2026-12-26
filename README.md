@@ -1,4 +1,4 @@
-# L-E-OS v1.1 (Low-End Operating System) — v1.0
+# L-E-OS v1.1 (Low-End Operating System) — v1.1
 
 **Debian 13 (`trixie`) `amd64` • LXQt (`KDE-Plasma` theme) • Qogir-dark Icons • 1 GB RAM / 4 GB ROM**
 
@@ -68,11 +68,11 @@ Handled by `config/hooks/normal/0110-install-qogir-icons.hook.chroot` and `0120-
 ## Build on GitHub Actions & Publish Releases
 
 ### Option 1 — Automated Release (Tag Push)
-Push a version tag such as `v1.0` and GitHub Actions will build **both** `full` and `lean` ISOs and publish a GitHub Release marked **Latest** with `.iso` and `.sha256` assets attached:
+Push a version tag such as `v1.1` and GitHub Actions will build **both** `full` and `lean` ISOs and publish a GitHub Release marked **Latest** with `.iso` and `.sha256` assets attached:
 
 ```bash
-git tag v1.0
-git push origin v1.0
+git tag v1.1
+git push origin v1.1
 ```
 
 ### Option 2 — Manual Workflow Run
