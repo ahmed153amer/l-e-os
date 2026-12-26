@@ -8,7 +8,7 @@ sidebar:
 
 Welcome to the official **L-E-OS (Low-End Operating System)** documentation.
 
-L-E-OS is a lightweight, open-source Linux distribution based on **Debian 13 (`trixie`) `amd64`**, built reproducibly with Debian `live-build` and tuned specifically for constrained hardware (**1 GB RAM** and **4–5 GB disk space**).
+L-E-OS is a lightweight, open-source Linux distribution based on **Debian 13 (`trixie`) `amd64`**, built reproducibly with Debian `live-build` and supporting **1 GB RAM** and **5 to 16 GB storage**.
 
 {{< img src="images/brand-sheet.png" alt="L-E-OS v1.1 Brand & Asset Overview" >}}
 
@@ -30,7 +30,8 @@ L-E-OS is a lightweight, open-source Linux distribution based on **Debian 13 (`t
 | **Current Release** | **v1.1** |
 | **Base Distribution** | Debian 13 (`trixie`, LTS security updates until June 2030) |
 | **Architecture** | `amd64` (64-bit) |
-| **Target Hardware** | 1 GB RAM • 4–5 GB ROM/storage |
+| **Target Hardware** | 1 GB RAM • 5–16 GB storage |
+| **32-bit Support** | Planned for **v1.5** (currently `amd64` only) |
 | **Desktop / Theme** | LXQt (Qt6) + `KDE-Plasma` + `L-E-OS-Plasma` Openbox |
 | **Icon Theme** | `Qogir-Dark` (+ base `Qogir` + `hicolor` fallback) |
 | **Installer** | Calamares 3.3 (hybrid BIOS + UEFI GPT layout) |

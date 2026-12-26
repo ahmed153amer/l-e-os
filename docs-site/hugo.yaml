@@ -38,7 +38,7 @@ menu:
         icon: github
 
 params:
-  description: "Official documentation for L-E-OS (Low-End Operating System) — Debian 13 (trixie) amd64 tuned for 1 GB RAM and 4–5 GB storage."
+  description: "Official documentation for L-E-OS (Low-End Operating System) — Debian 13 (trixie) amd64 supporting 1 GB RAM and 5–16 GB storage."
 
   navbar:
     displayTitle: true

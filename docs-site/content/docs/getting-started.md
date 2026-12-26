@@ -3,7 +3,23 @@ title: Getting Started
 weight: 2
 ---
 
-## Hardware Feasibility — Is 1 GB RAM / 4–5 GB ROM Possible?
+## Supported & Unsupported Devices
+
+### Supported Devices
+- Older PCs & laptops with a **64-bit CPU**
+- **EOL** (*End of Life*) 64-bit PCs & laptops
+- Low-spec hardware with **5 to 16 GB storage**
+- Thin clients & virtual machines with **1 GB RAM+**
+
+### Currently Unsupported
+- **32-bit-only PCs**
+- Legacy PCs from **1995 to 2003**
+
+{{< callout type="info" >}}
+  **When will I get the 32-bit version?** A 32-bit edition of L-E-OS is planned for the next major release, **v1.5**.
+{{< /callout >}}
+
+## Hardware Feasibility — 1 GB RAM / 5–16 GB Storage
 
 Yes — **with honest trade-offs**:
 

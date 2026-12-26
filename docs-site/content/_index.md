@@ -3,7 +3,7 @@ title: L-E-OS Documentation
 toc: false
 ---
 
-{{< hextra/hero-badge link="/docs/changelog/" >}}
+{{< hextra/hero-badge link="docs/changelog" >}}
   <span>L-E-OS v1.1 • Debian 13 (trixie) amd64</span>
   {{< icon name="arrow-circle-right" attributes="height=14" >}}
 {{< /hextra/hero-badge >}}
@@ -17,7 +17,7 @@ toc: false
 <div class="hx:mb-10">
 {{< hextra/hero-subtitle >}}
   Complete guide to installing, customizing, tuning, and building <strong>L-E-OS</strong><br class="hx:sm:block hx:hidden" />
-  for PCs with <strong>1 GB RAM</strong> and <strong>4–5 GB storage</strong>.
+  for PCs with <strong>1 GB RAM</strong> and <strong>5–16 GB storage</strong>.
 {{< /hextra/hero-subtitle >}}
 </div>
 

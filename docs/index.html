@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>L-E-OS 1.1 — Low-End Operating System (Debian 13)</title>
-  <meta name="description" content="L-E-OS is a lightweight open-source Linux distribution based on Debian 13 (trixie) amd64, tuned for 1 GB RAM and 4–5 GB storage PCs with LXQt, Qogir-Dark icons, Calamares installer, and zRAM.">
+  <meta name="description" content="L-E-OS is a lightweight open-source Linux distribution based on Debian 13 (trixie) amd64, supporting 1 GB RAM and 5–16 GB storage PCs with LXQt, Qogir-Dark icons, Calamares installer, and zRAM.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -87,8 +87,8 @@
           </h1>
 
           <p class="mb-7 max-w-xl text-base text-leos-muted sm:text-[17px]">
-            A lean, modern Debian 13 desktop tuned for PCs with <strong class="font-semibold text-leos-text">1 GB RAM</strong> and
-            <strong class="font-semibold text-leos-text">4–5 GB storage</strong>. Built reproducibly with
+            A super lightweight Debian 13 desktop supporting <strong class="font-semibold text-leos-text">1 GB RAM</strong> and
+            <strong class="font-semibold text-leos-text">5–16 GB storage</strong>. Built reproducibly with
             <code class="rounded bg-leos-code/80 px-1.5 py-0.5 font-mono text-[13px] text-leos-text">live-build</code>,
             powered by LXQt (<code class="rounded bg-leos-code/80 px-1.5 py-0.5 font-mono text-[13px] text-leos-text">KDE-Plasma</code>),
             <code class="rounded bg-leos-code/80 px-1.5 py-0.5 font-mono text-[13px] text-leos-text">Qogir-Dark</code> icons,
@@ -144,8 +144,8 @@
         <div class="flex items-start gap-3.5 rounded-lg border border-leos-border bg-leos-surface p-5">
           <img src="assets/icons/storage.svg" alt="" class="mt-0.5 h-9 w-9 shrink-0">
           <div>
-            <div class="font-mono text-xl font-bold text-leos-text">1.55–2.4 GB</div>
-            <div class="mt-0.5 text-xs text-leos-muted">Installed footprint (lean / full)</div>
+            <div class="font-mono text-xl font-bold text-leos-text">5–16 GB</div>
+            <div class="mt-0.5 text-xs text-leos-muted">Supported storage (1.55–2.4 GB used)</div>
           </div>
         </div>
         <div class="flex items-start gap-3.5 rounded-lg border border-leos-border bg-leos-surface p-5">
@@ -238,9 +238,30 @@
         </div>
 
         <div class="mt-5 rounded-md border border-leos-border border-l-4 border-l-leos-cyan bg-leos-surface px-4 py-3.5 text-sm text-leos-muted">
-          <strong class="text-leos-text">Honest hardware note:</strong> Debian 13 (<code class="font-mono text-[13px] text-leos-text">trixie</code>) dropped official native 32-bit (<code class="font-mono text-[13px] text-leos-text">i386</code>) kernels and installers,
-          so L-E-OS targets <strong class="text-leos-text">64-bit (<code class="font-mono text-[13px]">amd64</code>)</strong> PCs. On 1 GB RAM machines, keep <strong class="text-leos-text">one GUI browser open at a time</strong>
-          and boot in <strong class="text-leos-text">UEFI mode</strong> when available for the best experience.
+          <strong class="text-leos-text">32-bit roadmap &amp; hardware note:</strong> Debian 13 (<code class="font-mono text-[13px] text-leos-text">trixie</code>) dropped official native 32-bit (<code class="font-mono text-[13px] text-leos-text">i386</code>) support,
+          so L-E-OS v1.1 targets <strong class="text-leos-text">64-bit (<code class="font-mono text-[13px]">amd64</code>)</strong> PCs.
+          A <strong class="text-leos-text">32-bit edition is planned for v1.5</strong>. On 1 GB RAM machines, keep <strong class="text-leos-text">one GUI browser open at a time</strong>
+          and boot in <strong class="text-leos-text">UEFI mode</strong> when available.
+        </div>
+
+        <!-- Supported vs Unsupported Devices (from README.md) -->
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div class="rounded-lg border border-leos-mint/30 bg-leos-surface p-5">
+            <h3 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-leos-mint">Supported Devices</h3>
+            <ul class="space-y-1.5 text-sm text-leos-muted">
+              <li>• Older PCs &amp; laptops with a <strong class="text-leos-text">64-bit CPU</strong></li>
+              <li>• <strong class="text-leos-text">EOL</strong> (End of Life) 64-bit PCs &amp; laptops</li>
+              <li>• Low-spec hardware with <strong class="text-leos-text">5 to 16 GB storage</strong></li>
+              <li>• Thin clients &amp; virtual machines with <strong class="text-leos-text">1 GB RAM+</strong></li>
+            </ul>
+          </div>
+          <div class="rounded-lg border border-leos-border bg-leos-surface p-5">
+            <h3 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-leos-muted">Currently Unsupported</h3>
+            <ul class="space-y-1.5 text-sm text-leos-muted">
+              <li>• <strong class="text-leos-text">32-bit-only PCs</strong> (planned for <strong class="text-leos-cyan">v1.5</strong>)</li>
+              <li>• Legacy PCs from <strong class="text-leos-text">1995 to 2003</strong></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -455,8 +476,8 @@
               </tr>
               <tr>
                 <td class="px-4 py-3 font-semibold text-leos-text">Storage Target</td>
-                <td class="px-4 py-3 text-leos-muted">4–5 GB (~2.0–2.4 GB used)</td>
-                <td class="px-4 py-3 text-leos-muted">4–5 GB (~1.55–1.95 GB used)</td>
+                <td class="px-4 py-3 text-leos-muted">5–16 GB (~2.0–2.4 GB used)</td>
+                <td class="px-4 py-3 text-leos-muted">5–16 GB (~1.55–1.95 GB used)</td>
                 <td class="px-4 py-3 text-leos-muted">Compressed SquashFS Live + Calamares</td>
               </tr>
               <tr>
@@ -580,12 +601,14 @@
                 <img src="assets/icons/copy.svg" alt="" class="h-3.5 w-3.5"><span>Copy</span>
               </button>
             </div>
-            <pre class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-[#d8e5f5]">qemu-img create -f qcow2 leos-disk.qcow2 4G
+            <pre class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-[#d8e5f5]"># UEFI boot (recommended — tests GRUB2 splash)
+qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
+  -bios /usr/share/OVMF/OVMF_CODE.fd \
+  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso -vga virtio
 
-qemu-system-x86_64 -enable-kvm -cpu host -m 1024 -smp 2 \
-  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso \
-  -drive file=leos-disk.qcow2,format=qcow2 \
-  -vga std -boot d</pre>
+# Legacy BIOS boot (tests ISOLINUX splash)
+qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
+  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso -vga std</pre>
           </div>
         </div>
 

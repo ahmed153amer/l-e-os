@@ -14,21 +14,17 @@ qemu-img create -f qcow2 leos-disk.qcow2 4G
 ## 2. Boot the ISO
 
 {{< tabs >}}
-  {{< tab name="BIOS Mode" >}}
+  {{< tab name="UEFI Mode (Recommended)" >}}
 ```bash
-qemu-system-x86_64 -enable-kvm -cpu host -m 1024 -smp 2 \
-  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso \
-  -drive file=leos-disk.qcow2,format=qcow2 \
-  -vga std -boot d
+qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
+  -bios /usr/share/OVMF/OVMF_CODE.fd \
+  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso -vga virtio
 ```
   {{< /tab >}}
-  {{< tab name="UEFI Mode (OVMF)" >}}
+  {{< tab name="Legacy BIOS Mode" >}}
 ```bash
-qemu-system-x86_64 -enable-kvm -cpu host -m 1024 -smp 2 \
-  -bios /usr/share/ovmf/OVMF.fd \
-  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso \
-  -drive file=leos-disk.qcow2,format=qcow2 \
-  -vga std -boot d
+qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
+  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso -vga std
 ```
   {{< /tab >}}
 {{< /tabs >}}
