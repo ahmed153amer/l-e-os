@@ -1,6 +1,5 @@
-# L-E-OS v1.1 (Low-End Operating System) — v1.1
-
-**Debian 13 (`trixie`) `amd64` • LXQt (`KDE-Plasma` theme) • Qogir-dark Icons • 1 GB RAM / 4 GB ROM**
+# L-E-OS (Low-End Operating System) — v1.1
+**L-E-OS** (*Known as Low-End Operating System*) is a Super Lightweight OS, with 1GB RAM and 5 to 16GB Storage Supported
 
 Built with Debian `live-build`, with all custom branding assets, bootloader splashes, LightDM login theme, minimalist Plymouth boot animation, and Debian debranding hooks pre-configured.
 
@@ -65,49 +64,26 @@ Handled by `config/hooks/normal/0110-install-qogir-icons.hook.chroot` and `0120-
 
 ---
 
-## Build on GitHub Actions & Publish Releases
-
-### Option 1 — Automated Release (Tag Push)
-Push a version tag such as `v1.1` and GitHub Actions will build **both** `full` and `lean` ISOs and publish a GitHub Release marked **Latest** with `.iso` and `.sha256` assets attached:
-
-```bash
-git tag v1.1
-git push origin v1.1
-```
-
-### Option 2 — Manual Workflow Run
-1. Push the **contents of `l-e-os/`** to the root of a GitHub repository.
-2. Open **Actions → Build L-E-OS ISO (Debian 13 live-build) → Run workflow**.
-3. Choose `profile` (`both`, `full`, or `lean`), optional `installer` / `remove_adwaita`, and download the built **`L-E-OS-1.0-<profile>-amd64.hybrid.iso`** artifact.
-
-## How to Build Locally
-
-Run on a Debian 13 (or Ubuntu) machine with root/sudo access:
-
-```bash
-sudo apt update && sudo apt install live-build debootstrap squashfs-tools xorriso python3-pil python3-numpy
-
-cd l-e-os
-
-# Regenerate branding assets & Plymouth preview only (no root needed)
-./build.sh --assets-only
-python3 scripts/preview_plymouth.py
-
-# Build FULL profile (LXQt KDE-Plasma + Firefox ESR + Chromium)
-sudo ./build.sh --profile full
-
-# Build LEAN profile (LXQt KDE-Plasma + Firefox ESR only — saves ~447 MB)
-sudo ./build.sh --profile lean
-
-# Optional flags:
-#   --installer        Include Debian text installer
-#   --remove-adwaita   Remove minimal Adwaita/symbolic fallback as well
-```
-
-*(Note: `live-build` requires root privileges & loop/chroot mounts, so ISO generation cannot run inside unprivileged container sandboxes — run `sudo ./build.sh` on a local Linux host or VM.)*
-
+### On which Device to install On?
+If your PC/Laptop is: 
+- Old including with 64-bit CPU
+- EOL (*End of Life*)
+- Supporting 64-bit CPU
+-  Or Low Specs, such as 5 to 16GB Storage
+Can be Supported.
+---
+### What's Unsupported
+Mainly, the OS Currently Supports 64-bit PCs, but if you have: 
+- 32-bit PC
+- PCs from 1995 to 2003
+Is Unsupported.
+---
+### When i Will Get The 32-bit version
+The 32-bit Version will be used on the Next version `1.5`
+---
 ### Quick QEMU Test (1 GB RAM simulation)
 
+First, make sure to Download the ISO from the Latest Version of L-E-OS [Here](https://github.com/ahmed153amer/l-e-os/releases)
 ```bash
 # UEFI boot (recommended — tests GRUB2 splash)
 qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
