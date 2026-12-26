@@ -59,6 +59,25 @@ if [ -f /usr/share/applications/calamares.desktop ]; then
     fi
 fi
 
+# Apply L-E-OS-Plasma Openbox window titlebar theme (preserves all stock keybindings)
+for obxml in /etc/xdg/openbox/lxqt-rc.xml /etc/xdg/openbox/rc.xml; do
+    if [ -f "$obxml" ]; then
+        python3 -c "
+import re, pathlib
+p = pathlib.Path('$obxml')
+s = p.read_text()
+s2, n = re.subn(r'(<theme>\s*<name>)[^<]*(</name>)', r'\1L-E-OS-Plasma\2', s, count=1)
+if n:
+    p.write_text(s2)
+    print('    [OK] Set Openbox theme L-E-OS-Plasma in', p)
+" || true
+    fi
+done
+
+# Copy LXQt + PCManFM-Qt defaults into /etc/skel so live user & new users inherit icons/panel
+# (Run after lean-mode Chromium cleanup so lean ISO keeps 3 quicklaunch items!)
+mkdir -p /etc/skel/.config/lxqt /etc/skel/.config/pcmanfm-qt/lxqt
+
 # Make Live desktop installer shortcut executable
 if [ -f /etc/skel/Desktop/install-l-e-os.desktop ]; then
     chmod +x /etc/skel/Desktop/install-l-e-os.desktop
@@ -70,3 +89,8 @@ if [ ! -f /usr/share/applications/chromium.desktop ] && [ -f /etc/xdg/lxqt/panel
     sed -i 's/apps\\size=4/apps\\size=3/' /etc/xdg/lxqt/panel.conf
     echo "    [OK] Removed Chromium quicklaunch icon (lean profile)."
 fi
+
+[ -f /etc/xdg/lxqt/lxqt.conf ] && cp -f /etc/xdg/lxqt/lxqt.conf /etc/skel/.config/lxqt/lxqt.conf
+[ -f /etc/xdg/lxqt/panel.conf ] && cp -f /etc/xdg/lxqt/panel.conf /etc/skel/.config/lxqt/panel.conf
+[ -f /etc/xdg/lxqt/session.conf ] && cp -f /etc/xdg/lxqt/session.conf /etc/skel/.config/lxqt/session.conf
+[ -f /etc/xdg/pcmanfm-qt/lxqt/settings.conf ] && cp -f /etc/xdg/pcmanfm-qt/lxqt/settings.conf /etc/skel/.config/pcmanfm-qt/lxqt/settings.conf

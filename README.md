@@ -1,4 +1,4 @@
-# L-E-OS (Low-End Operating System) — v1.0
+# L-E-OS v1.1 (Low-End Operating System) — v1.0
 
 **Debian 13 (`trixie`) `amd64` • LXQt (`KDE-Plasma` theme) • Qogir-dark Icons • 1 GB RAM / 4 GB ROM**
 

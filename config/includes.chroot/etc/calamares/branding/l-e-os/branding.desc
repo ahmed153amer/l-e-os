@@ -3,16 +3,17 @@ componentName: l-e-os
 welcomeStyleCalamares: false
 welcomeExpandingLogo: true
 windowExpanding: normal
-windowSize: 800px,540px
+windowSize: 820px,560px
 windowPlacement: center
+sidebar: widget
 
 strings:
     productName:         "L-E-OS"
     shortProductName:    "L-E-OS"
-    version:             "1.0"
-    shortVersion:        "1.0"
-    versionedName:       "L-E-OS 1.0"
-    shortVersionedName:  "L-E-OS 1.0"
+    version:             "1.1"
+    shortVersion:        "1.1"
+    versionedName:       "L-E-OS 1.1"
+    shortVersionedName:  "L-E-OS 1.1"
     bootloaderEntryName: "L-E-OS"
 
 images:
@@ -23,8 +24,9 @@ images:
 slideshow:               "show.qml"
 slideshowAPI: 2
 
+# Calamares 3.3+ requires CapitalCase style keys (lowercase 3.2 keys render a black sidebar!)
 style:
-   sidebarBackground:    "#0e1726"
-   sidebarText:          "#94a9c2"
-   sidebarTextSelect:    "#eff0f1"
-   sidebarTextHighlight: "#3daee9"
+   SidebarBackground:        "#0e1726"
+   SidebarText:              "#eff0f1"
+   SidebarTextCurrent:       "#0e1726"
+   SidebarBackgroundCurrent: "#3daee9"

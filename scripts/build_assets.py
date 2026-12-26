@@ -244,7 +244,7 @@ def build_brand_sheet(
     grub_splash: Image.Image,
     out_path: Path,
 ) -> None:
-    """Create a crisp 1600x1120 brand kit overview sheet reflecting final v1.0 assets."""
+    """Create a crisp 1600x1120 brand kit overview sheet reflecting final v1.1 assets."""
     W, H = 1600, 1120
     sheet = Image.new("RGB", (W, H), PALETTE["deep_navy"])
     draw = ImageDraw.Draw(sheet)
@@ -254,11 +254,11 @@ def build_brand_sheet(
     f_body = load_font("regular", 14)
     f_mono = load_font("mono", 12)
 
-    # Header (keep v1.0)
+    # Header (keep v1.1)
     wm_small = wordmark.resize((440, int(440 * wordmark.height / wordmark.width)), Image.Resampling.LANCZOS)
     sheet.paste(wm_small, (42, 22), wm_small)
-    draw.text((W - 500, 40), "L-E-OS BRAND & ASSET SUITE  v1.0", font=f_h2, fill=PALETTE["plasma_cyan"])
-    draw.text((W - 500, 66), "Debian 13 (trixie) amd64 • LXQt KDE-Plasma • Qogir-dark", font=f_body, fill=PALETTE["muted_slate"])
+    draw.text((W - 500, 40), "L-E-OS BRAND & ASSET SUITE  v1.1", font=f_h2, fill=PALETTE["plasma_cyan"])
+    draw.text((W - 500, 66), "Debian 13 (trixie) amd64 • LXQt KDE-Plasma • Qogir-Dark", font=f_body, fill=PALETTE["muted_slate"])
     draw.text((W - 500, 88), "Open-Source • GitHub Actions live-build • 1.31 MB assets", font=f_mono, fill=PALETTE["ice_white"])
     draw.line([42, 152, W - 42, 152], fill=(40, 64, 96), width=2)
 
@@ -407,7 +407,7 @@ def build_brand_sheet(
         ("DEBRANDING & ICONS", (117, 217, 168), [
             "• Debian wallpapers & swirl logos removed",
             "• LightDM Debian bg & .face/.face.icon gone",
-            "• Qogir-dark installed from upstream GitHub",
+            "• Qogir-Dark installed from upstream GitHub",
             "• Non-Qogir icons stripped (hicolor kept*)",
         ]),
         ("TARGET & OPEN-SOURCE CI", PALETTE["ice_white"], [
@@ -526,7 +526,7 @@ def main() -> None:
     cal_w.paste(em_c, ((cw - 104) // 2, 34), em_c)
     f_ct = load_font("display", 32)
     f_cs = load_font("regular", 14)
-    ct = "L-E-OS 1.0"
+    ct = "L-E-OS 1.1"
     cs = "Low-End Operating System  •  Debian 13 (trixie)"
     ctw = cd.textbbox((0, 0), ct, font=f_ct)[2]
     csw = cd.textbbox((0, 0), cs, font=f_cs)[2]
@@ -548,7 +548,7 @@ def main() -> None:
         # Subtle top header bar + L-E-OS mini mark
         mini = logo.resize((26, 26), Image.Resampling.LANCZOS)
         im.paste(mini, (36, 24), mini)
-        d.text((72, 29), "L-E-OS 1.0", font=load_font("bold", 14), fill=PALETTE["ice_white"])
+        d.text((72, 29), "L-E-OS 1.1", font=load_font("bold", 14), fill=PALETTE["ice_white"])
         d.text((sw - 220, 31), "Debian 13 (trixie) amd64", font=load_font("regular", 12), fill=PALETTE["muted_slate"])
         d.line([36, 62, sw - 36, 62], fill=PALETTE["track_slate"], width=1)
         d.text((36, 82), title, font=f_sh, fill=PALETTE["ice_white"])
@@ -577,7 +577,7 @@ def main() -> None:
     s2.save(cal_dir / "slide-hardware.png", optimize=True)
 
     # Slide 3: LXQt Desktop & Qogir Icons
-    s3, d3 = new_slide("Clean LXQt Desktop", "KDE-Plasma visual theme with Qogir-dark icons and zero Debian bloat.")
+    s3, d3 = new_slide("Clean LXQt Desktop", "KDE-Plasma visual theme with Qogir-Dark icons and zero Debian bloat.")
     wp_thumb = center_crop_resize(wall, 370, 208)
     s3.paste(wp_thumb, (36, 156))
     # Minimal LXQt panel mockup on bottom of thumbnail
@@ -590,7 +590,7 @@ def main() -> None:
     items = [
         ("Desktop", "LXQt (Qt6) — fast, low idle RAM"),
         ("Theme", "KDE-Plasma / Breeze-inspired palette"),
-        ("Icons", "Qogir-dark from upstream GitHub"),
+        ("Icons", "Qogir-Dark from upstream GitHub"),
         ("Login", "Default LightDM + custom wave backdrop"),
         ("Extras", "lxqt-archiver, lximage-qt, screengrab"),
     ]
@@ -649,7 +649,7 @@ def main() -> None:
         strip.paste(im_s, (px, py))
     strip.save(ROOT / "assets/calamares-slideshow-preview.png", optimize=True)
 
-    # 7. Brand & Asset overview sheet (v1.0)
+    # 7. Brand & Asset overview sheet (v1.1)
     build_brand_sheet(wall, ldm_1080, logo, wordmark, iso_splash, grub_splash, ROOT / "assets" / "brand-sheet.png")
 
     # Size report

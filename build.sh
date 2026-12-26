@@ -60,7 +60,7 @@ if [[ "$PROFILE" != "full" && "$PROFILE" != "lean" ]]; then
     exit 1
 fi
 
-echo "==> L-E-OS v1.0 | Base: Debian 13 (trixie) amd64 | Profile: $PROFILE"
+echo "==> L-E-OS v1.1 | Base: Debian 13 (trixie) amd64 | Profile: $PROFILE"
 
 # 1. Regenerate branding assets unless --skip-assets passed
 if [[ "$SKIP_ASSETS" == "0" ]]; then
@@ -108,6 +108,10 @@ else
 fi
 
 # Pass optional Adwaita removal flag into chroot hook environment
+# (In Debian live-build, config/environment.chroot MUST be a flat file, not a directory.)
+if [[ -d config/environment.chroot ]]; then
+    rm -rf config/environment.chroot
+fi
 cat > config/environment.chroot <<EOF
 LEOS_PROFILE=$PROFILE
 LEOS_REMOVE_ADWAITA=$REMOVE_ADWAITA
@@ -128,7 +132,7 @@ echo "==> Starting lb build..."
 lb build 2>&1 | tee "l-e-os-build-${PROFILE}.log"
 
 ISO_SRC="live-image-amd64.hybrid.iso"
-ISO_DST="L-E-OS-1.0-${PROFILE}-amd64.hybrid.iso"
+ISO_DST="L-E-OS-1.1-${PROFILE}-amd64.hybrid.iso"
 if [[ ! -f "$ISO_SRC" ]]; then
     ISO_SRC="$(find . -maxdepth 1 -type f -name '*.hybrid.iso' -printf '%f\n' | sort | head -n 1)"
 fi

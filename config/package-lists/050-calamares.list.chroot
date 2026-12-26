@@ -1,11 +1,14 @@
 # L-E-OS Graphical Live Installer (Calamares 3.3, Qt6 — reuses LXQt libs!)
 # Package size: ~4.1 MB download / ~11.1 MB installed (Debian 13 trixie).
 # Automatically removed from target disk after installation to preserve 4-5 GB ROM.
+# NOTE: grub-pc-bin + grub-efi-amd64-bin coexist cleanly without conflicting.
 calamares
 pkexec
 efibootmgr
+grub-common
 grub2-common
 grub-pc-bin
 grub-efi-amd64-bin
+os-prober
 e2fsprogs
 squashfs-tools

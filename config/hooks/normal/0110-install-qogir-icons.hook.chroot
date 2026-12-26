@@ -1,27 +1,27 @@
 #!/bin/sh
 set -e
 
-echo "==> [L-E-OS] 0110: Installing Qogir-dark icon theme..."
-# Debian 13 (trixie) does not ship qogir-icon-theme in main (ITP Bug #1122966),
-# so we install upstream vinceliuice/Qogir-icon-theme (dark variant only for 4 GB ROM).
+echo "==> [L-E-OS] 0110: Installing Qogir + Qogir-Dark icon themes..."
+# Debian 13 (trixie) does not ship qogir-icon-theme in main (ITP Bug #1122966).
+# IMPORTANT: Upstream install.sh creates /usr/share/icons/Qogir-Dark (capital D)
+# whose symlinks point to ../Qogir/, so BOTH standard and dark variants MUST be installed!
 
 ICON_DIR="/usr/share/icons"
 mkdir -p "$ICON_DIR"
 
-if [ -d "$ICON_DIR/Qogir-dark" ]; then
-    echo "    [OK] Pre-staged Qogir-dark found in $ICON_DIR/Qogir-dark."
+if [ -d "$ICON_DIR/Qogir-Dark" ] && [ -d "$ICON_DIR/Qogir" ]; then
+    echo "    [OK] Pre-staged Qogir + Qogir-Dark found in $ICON_DIR."
 elif command -v git >/dev/null 2>&1; then
     TMP_QOGIR="$(mktemp -d /tmp/qogir-XXXXXX)"
     echo "    Cloning Qogir-icon-theme (shallow)..."
     if git clone --depth=1 https://github.com/vinceliuice/Qogir-icon-theme.git "$TMP_QOGIR"; then
-        # Install ONLY default dark variant to save disk space on 4 GB ROM
+        # Install base Qogir (required symlink target for Qogir-Dark) + Qogir-Dark
+        (cd "$TMP_QOGIR" && ./install.sh -d "$ICON_DIR" -n Qogir -t default -c standard)
         (cd "$TMP_QOGIR" && ./install.sh -d "$ICON_DIR" -n Qogir -t default -c dark)
-        # Keep Qogir-dark as primary; if upstream created base Qogir alongside it, keep both minimal
-        # Remove cursor themes to save disk space unless explicitly desired
-        rm -rf "$ICON_DIR/Qogir-cursors" "$ICON_DIR/Qogir-white-cursors" "$ICON_DIR/Qogir-dark-cursors"
-        # Trim duplicate oversized 256/512 symlinks aren't costly, remove stray source files
+        # Drop cursors to save disk space on 4-5 GB ROM
+        rm -rf "$ICON_DIR/Qogir-cursors" "$ICON_DIR/Qogir-white-cursors" "$ICON_DIR/Qogir-Dark-cursors" "$ICON_DIR/Qogir-dark-cursors"
         rm -rf "$TMP_QOGIR"
-        echo "    [OK] Qogir-dark installed successfully."
+        echo "    [OK] Qogir + Qogir-Dark installed successfully."
     else
         rm -rf "$TMP_QOGIR"
         echo "    [WARN] Failed to clone Qogir-icon-theme (offline?). Falling back to hicolor." >&2
@@ -30,9 +30,11 @@ else
     echo "    [WARN] git not available to fetch Qogir-icon-theme." >&2
 fi
 
-# Refresh icon theme caches for Qogir
+# Refresh icon theme caches for Qogir, Qogir-Dark, and hicolor
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-    for d in "$ICON_DIR/Qogir-dark" "$ICON_DIR/Qogir" "$ICON_DIR/hicolor"; do
-        [ -d "$d" ] && gtk-update-icon-cache -f -t "$d" 2>/dev/null || true
+    for d in "$ICON_DIR/Qogir" "$ICON_DIR/Qogir-Dark" "$ICON_DIR/hicolor"; do
+        if [ -d "$d" ]; then
+            gtk-update-icon-cache -f -t "$d" 2>/dev/null || true
+        fi
     done
 fi

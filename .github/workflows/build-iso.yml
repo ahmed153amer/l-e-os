@@ -26,7 +26,7 @@ on:
         default: false
         type: boolean
       release_tag:
-        description: "Release tag to publish (for example v1.0; leave empty to skip)"
+        description: "Release tag to publish (for example v1.1; leave empty to skip)"
         required: false
         default: ""
         type: string
@@ -111,23 +111,23 @@ jobs:
 
       - name: Inspect built ISO metadata & size
         run: |
-          ls -lh L-E-OS-1.0-${{ matrix.profile }}-amd64.hybrid.iso*
-          xorriso -indev L-E-OS-1.0-${{ matrix.profile }}-amd64.hybrid.iso -toc || true
+          ls -lh L-E-OS-1.1-${{ matrix.profile }}-amd64.hybrid.iso*
+          xorriso -indev L-E-OS-1.1-${{ matrix.profile }}-amd64.hybrid.iso -toc || true
 
       - name: Upload ISO + SHA256 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: L-E-OS-1.0-${{ matrix.profile }}-amd64
+          name: L-E-OS-1.1-${{ matrix.profile }}-amd64
           path: |
-            L-E-OS-1.0-${{ matrix.profile }}-amd64.hybrid.iso
-            L-E-OS-1.0-${{ matrix.profile }}-amd64.hybrid.iso.sha256
+            L-E-OS-1.1-${{ matrix.profile }}-amd64.hybrid.iso
+            L-E-OS-1.1-${{ matrix.profile }}-amd64.hybrid.iso.sha256
           retention-days: 14
 
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: L-E-OS-1.0-${{ matrix.profile }}-build-log
+          name: L-E-OS-1.1-${{ matrix.profile }}-build-log
           path: l-e-os-build-${{ matrix.profile }}.log
           if-no-files-found: ignore
           retention-days: 7
@@ -161,8 +161,8 @@ jobs:
             Lightweight operating system built with Debian `live-build`, tuned for PCs with **1 GB RAM** (`zram` `zstd` 125%) and **4–5 GB ROM/storage**.
 
             ### Downloads
-            - **`L-E-OS-1.0-full-amd64.hybrid.iso`** — LXQt (`KDE-Plasma` theme) + Qogir-dark icons + **Firefox ESR + Chromium** + CLI tools (`lynx`, `fastfetch`, `neowofetch`, `zip`/`unzip`, `7zip`, `ncdu`, `btop`)
-            - **`L-E-OS-1.0-lean-amd64.hybrid.iso`** — Same desktop & tools with **Firefox ESR only** (saves ~447 MB uncompressed disk space)
+            - **`L-E-OS-1.1-full-amd64.hybrid.iso`** — LXQt (`KDE-Plasma` theme) + Qogir-Dark icons + **Firefox ESR + Chromium** + CLI tools (`lynx`, `fastfetch`, `neowofetch`, `zip`/`unzip`, `7zip`, `ncdu`, `btop`)
+            - **`L-E-OS-1.1-lean-amd64.hybrid.iso`** — Same desktop & tools with **Firefox ESR only** (saves ~447 MB uncompressed disk space)
             - SHA256 checksums included for both ISOs.
 
             ### Notes

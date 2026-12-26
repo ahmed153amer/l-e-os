@@ -1,0 +1,23 @@
+/* L-E-OS 1.1 Calamares 3.3 stylesheet — clean Deep Navy sidebar & readable buttons */
+#sidebarApp {
+    background-color: #0e1726;
+    color: #eff0f1;
+    border-right: 1px solid #223044;
+}
+
+#sidebarMenuApp QPushButton {
+    background-color: #162338;
+    color: #eff0f1;
+    border: 1px solid #2a3e5a;
+    border-radius: 4px;
+    padding: 4px 10px;
+}
+
+#sidebarMenuApp QPushButton:hover {
+    background-color: #243857;
+    border-color: #3daee9;
+}
+
+#mainText {
+    color: #eff0f1;
+}

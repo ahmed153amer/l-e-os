@@ -61,8 +61,8 @@ if [ -d "$ICON_DIR" ]; then
         [ -e "$entry" ] || continue
         name="$(basename "$entry")"
         case "$name" in
-            Qogir|Qogir-dark|Qogir-light|hicolor)
-                # Keep Qogir icons + hicolor (required by XDG Icon Theme Spec & L-E-OS logo)
+            Qogir|Qogir-Dark|Qogir-dark|Qogir-Light|Qogir-light|hicolor)
+                # Keep Qogir icons (note capital D in Qogir-Dark!) + hicolor fallback
                 continue
                 ;;
             Adwaita)
@@ -92,7 +92,7 @@ find /usr/share/icons/hicolor -iname '*debian*' -delete 2>/dev/null || true
 
 # Rebuild icon caches cleanly
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-    for d in /usr/share/icons/Qogir-dark /usr/share/icons/Qogir /usr/share/icons/hicolor /usr/share/icons/Adwaita; do
+    for d in /usr/share/icons/Qogir /usr/share/icons/Qogir-Dark /usr/share/icons/hicolor /usr/share/icons/Adwaita; do
         [ -d "$d" ] && gtk-update-icon-cache -f -t "$d" 2>/dev/null || true
     done
 fi

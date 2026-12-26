@@ -40,7 +40,7 @@ Presentation {
                 }
 
                 Text {
-                    text: "Installing L-E-OS 1.0"
+                    text: "Installing L-E-OS 1.1"
                     color: "#eff0f1"
                     font.pixelSize: 24
                     font.bold: true
