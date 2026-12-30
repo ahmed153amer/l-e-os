@@ -1,4 +1,6 @@
 # L-E-OS (Low-End Operating System) — v1.1
+<img src = "https://raw.githubusercontent.com/ahmed153amer/l-e-os/refs/heads/main/assets/master/logo-master.png" width="200px" alt="Official L-E-OS Logo"></img>
+
 **L-E-OS** (*Known as Low-End Operating System*) is a Super Lightweight OS, with 1GB RAM and 5 to 16GB Storage Supported
 
 Built with Debian `live-build`, with all custom branding assets, bootloader splashes, LightDM login theme, minimalist Plymouth boot animation, and Debian debranding hooks pre-configured.
