@@ -3,6 +3,10 @@
 # Automatically removed from target disk after installation to preserve 4-5 GB ROM.
 # NOTE: grub-pc-bin + grub-efi-amd64-bin coexist cleanly without conflicting.
 calamares
+# Calamares' QML slideshow imports QtQuick and QtQuick.Window. Debian ships
+# these as separate QML module packages; the Qt libraries alone are not enough.
+qml6-module-qtquick
+qml6-module-qtquick-window
 pkexec
 efibootmgr
 grub-common

@@ -1,9 +1,26 @@
+<<<<<<< HEAD
 # L-E-OS (Low-End Operating System) — v1.1
 <img src = "https://raw.githubusercontent.com/ahmed153amer/l-e-os/refs/heads/main/assets/master/logo-master.png" width="200px" alt="Official L-E-OS Logo"></img>
 
 **L-E-OS** (*Known as Low-End Operating System*) is a Super Lightweight OS, with 1GB RAM and 5 to 16GB Storage Supported
+=======
+# L-E-OS (Low-End Operating System) — v1.2
+>>>>>>> 8748958 (fix: repair Calamares installer and GRUB configuration)
 
-Built with Debian `live-build`, with all custom branding assets, bootloader splashes, LightDM login theme, minimalist Plymouth boot animation, and Debian debranding hooks pre-configured.
+**L-E-OS** (*Low-End Operating System*) is a super lightweight OS for **1 GB RAM** and **5 to 16 GB storage** PCs, built on **Debian 13 (`trixie`) `amd64`** with **`live-build`**, **LXQt (`Arch-Colors` theme + stock default panel/Fancy Menu)**, and **offline-bundled Qogir-Dark icons**.
+
+- **Homepage:** https://ahmed153amer.github.io/l-e-os/
+- **Documentation (Hextra):** https://ahmed153amer.github.io/l-e-os/guide/
+- **Releases / ISOs:** https://github.com/ahmed153amer/l-e-os/releases/latest
+- **Contact:** [Contact Me via Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=ahmed153amer@gmail.com)
+
+---
+
+## What's New in v1.2
+
+- **LXQt's default taskbar & start menu:** restored upstream Debian 13 `lxqt-panel` defaults (`fancymenu`, `desktopswitch`, `quicklaunch`, `taskbar`, `statusnotifier`, `tray`, `mount`, `volume`, `worldclock`, `showdesktop`) — no classic cascading `mainmenu` or custom taskbar overrides.
+- **Icons fixed for good:** full `Qogir` + `Qogir-Dark` icon themes are **bundled offline** in `config/includes.chroot/usr/share/l-e-os/qogir-themes.tar.xz` (3.5 MB) and extracted by hook `0110`, removing the fragile build-time `git clone` that caused missing icons in CI. Added system-wide `/etc/gtk-3.0/settings.ini`, icon cache rebuilds, and symlink verification.
+- **Arch-Colors theme:** uses the official **`Arch-Colors`** theme and Qt palette from LXQt's themes list (`#041b27`, `#162635`, `#1899da`, `#d7e3e6`), with matching `L-E-OS-Arch` Openbox titlebars and refreshed v1.2 branding assets.
 
 ---
 
@@ -11,7 +28,7 @@ Built with Debian `live-build`, with all custom branding assets, bootloader spla
 
 **Yes — with realistic tradeoffs and tuning:**
 
-1. **Architecture note (critical):** Debian 13 (`trixie`) dropped official native **32-bit (`i386`)** kernel and installer support. L-E-OS targets **64-bit (`amd64`)** low-end PCs (Core 2 Duo, older Celeron/Atom x86-64, thin clients, VMs). For true 32-bit-only hardware, base on Debian 12 (`bookworm`).
+1. **Architecture note (critical):** Debian 13 (`trixie`) dropped official native **32-bit (`i386`)** kernel and installer support. L-E-OS targets **64-bit (`amd64`)** low-end PCs. **32-bit support is planned for v1.5.**
 2. **4 GB – 5 GB ROM storage budget:**
    - **Live ISO (compressed SquashFS `xz`):** ~900 MB – 1.25 GB (fits easily on a 4 GB USB/ROM).
    - **Writable installed root (uncompressed):**
@@ -19,22 +36,35 @@ Built with Debian `live-build`, with all custom branding assets, bootloader spla
      - `--profile lean` (LXQt + **Firefox ESR only** + tools): ~1.55 – 1.95 GB installed (saves ~447 MB immediately).
 
 ### Included Extra Tools (`040-tools.list.chroot` & `020-lxqt-desktop.list.chroot`)
-- **System info & fetch:** `fastfetch` (pre-configured with custom L-E-OS ASCII logo in `/etc/xdg/fastfetch/config.jsonc`), `neowofetch`, `inxi`, `btop`, `htop`, `lsof`, `strace`
-- **Browsing:** `lynx` (ultra-light CLI browser) + GUI browsers by profile
+- **System info & fetch:** `fastfetch` (custom L-E-OS ASCII logo in `/etc/xdg/fastfetch/config.jsonc`), `neowofetch`, `inxi`, `btop`, `htop`, `lsof`, `strace`
+- **Browsing:** `lynx` (CLI browser) + GUI browsers by profile
 - **Archives:** `zip`, `unzip`, `7zip`, `tar`, `bzip2`, `gzip`, `lxqt-archiver`
-- **Desktop & CLI utilities:** `lximage-qt`, `screengrab`, `lxqt-sudo`, `ncdu` (great for watching 4–5 GB disk usage!), `tree`, `file`, `jq`, `rsync`, `tmux`, `openssh-client`, `parted`, `dosfstools`, `exfatprogs`
-- **Live Installer:** **Calamares 3.3** (`050-calamares.list.chroot`, ~11.1 MB installed) branded with the **L-E-OS logo** on the desktop shortcut, app menu, window icon, and slideshow (`requiredStorage: 3.5 GB`, `requiredRam: 0.75 GB`, default `ext4` + no swap partition since `zram` is active). Automatically removes `calamares`, `live-*`, and live desktop shortcuts after installation.
-- **Live session credentials:** Username **`leos`** / Password **`live`** (`user-setup`, `live-tools`, `keyboard-configuration`, and `accountsservice` included so LightDM lists `leos` cleanly and auto-login completes after `live-config.service`).
+- **Desktop & CLI utilities:** `lximage-qt`, `screengrab`, `lxqt-sudo`, `ncdu`, `tree`, `file`, `jq`, `rsync`, `tmux`, `openssh-client`, `parted`, `dosfstools`, `exfatprogs`
+- **Live Installer:** **Calamares 3.3** (~11.1 MB installed) branded with the **L-E-OS logo** and 5-slide slideshow (`requiredStorage: 3.5 GB`, `requiredRam: 0.75 GB`, `ext4`, no swap partition since `zram` is active). Firmware-aware BIOS/UEFI GRUB configuration; removes itself and live-only files after installation.
+- **Live credentials:** Username **`leos`** / Password **`live`**.
 3. **1 GB RAM reality:**
    - Idle desktop (LXQt Core + Openbox + LightDM + NetworkManager): ~230–340 MB RAM.
    - `zram-tools` (`zstd`, `PERCENT=125`, `vm.swappiness=180`) provides ~1.7–2.2 GB effective compressed memory.
-   - Run **one browser at a time**; both Firefox ESR and Chromium ship with strict cache/process caps (`etc/firefox-esr/l-e-os-lowram.js`, `etc/chromium.d/99-l-e-os-lowram`).
+   - Run **one browser at a time**; Firefox ESR and Chromium ship with strict cache/process caps.
+
+---
+
+## Device Support
+
+### Supported
+- Old or EOL 64-bit PCs/laptops (`amd64`)
+- Low-spec systems with **1 GB RAM** and **5 to 16 GB storage**
+- Thin clients and VMs (UEFI recommended; Legacy BIOS also supported)
+
+### Unsupported
+- **32-bit PCs** (planned for **v1.5**)
+- **PCs from 1995 to 2003**
 
 ---
 
 ## Configured Branding & Assets
 
-All visual assets are generated by `scripts/build_assets.py` (1.31 MB total in chroot, **14.5 KB** total for Plymouth):
+All visual assets are generated by `scripts/build_assets.py` (1.50 MB in chroot; **12.3 KB** Plymouth):
 
 | Surface | File(s) | Notes |
 | --- | --- | --- |
@@ -42,63 +72,75 @@ All visual assets are generated by `scripts/build_assets.py` (1.31 MB total in c
 | **GRUB2 (UEFI 1024×768)** | `config/bootloaders/grub-pc/splash.png` + `/usr/share/images/l-e-os/grub-bg.png` | Footer: *"Use ↑ or ↓ to select, Enter or → to boot / 'c' to enter GRUB commandline."* |
 | **LightDM Login Screen** | `/usr/share/backgrounds/l-e-os/lightdm-bg.jpg` | Stock LightDM GTK Greeter layout/defaults — only overrides background (`user-background = false`) |
 | **Desktop Wallpaper** | `/usr/share/backgrounds/l-e-os/leos-plasma{,-1366x768,-1024x768}.jpg` | Pre-set in PCManFM-Qt |
-| **Logo & Icons** | `/usr/share/icons/hicolor/*/apps/{l-e-os-logo,distributor-logo}.png` + `/usr/share/pixmaps/l-e-os-{logo,menu,avatar,wordmark}.png` | Clean transparent RGBA emblem |
-| **Plymouth Boot Animation** | `/usr/share/plymouth/themes/l-e-os/` | Matte `#0c121c`, fade-in emblem, **indeterminate sweeping bar** (240×3 track / 72×3 segment — no 1–100%), live status parser: `Starting <service>...` → `<service> Started.` |
+| **Logo & Icons** | `/usr/share/icons/hicolor/*/apps/{l-e-os-logo,distributor-logo}.png` + `/usr/share/pixmaps/l-e-os-*.png` | Clean transparent RGBA emblem |
+| **Qogir Icons** | `config/includes.chroot/usr/share/l-e-os/qogir-themes.tar.xz` → `/usr/share/icons/{Qogir,Qogir-Dark}` | Bundled offline from `vinceliuice/Qogir-icon-theme` via `scripts/build_qogir_bundle.py` |
+| **Plymouth Boot Animation** | `/usr/share/plymouth/themes/l-e-os/` | Matte `#0c121c`, emblem, **indeterminate bar** (240×3 / 72×3, no 1–100%), real status parser: `Starting <service>...` → `<service> Started.` |
 
-Preview files:
-- `assets/plymouth-preview.gif` (animated Plymouth simulation)
-- `assets/plymouth-preview-strip.png` (4-keyframe contact strip)
-- `assets/brand-sheet.png` (full visual brand kit overview)
+Preview files: `assets/plymouth-preview.gif`, `assets/plymouth-preview-strip.png`, `assets/brand-sheet.png`, `assets/calamares-slideshow-preview.png`.
 
 ---
 
 ## Debranding & Icon Theme Policy
 
-Handled by `config/hooks/normal/0110-install-qogir-icons.hook.chroot` and `0120-remove-debian-defaults.hook.chroot`:
+Handled by `0110-install-qogir-icons.hook.chroot` and `0120-remove-debian-defaults.hook.chroot`:
 
-- **Installs `Qogir-dark`** from upstream `vinceliuice/Qogir-icon-theme` (Debian 13 `trixie` does not yet ship `qogir-icon-theme` in `main` — ITP Bug #1122966). You can also pre-stage it offline under `config/includes.chroot/usr/share/icons/Qogir-dark/`.
-- **Removes Debian defaults:**
-  - Wallpapers in `/usr/share/backgrounds`, `/usr/share/wallpapers`, `/usr/share/images/desktop-base`, `/usr/share/desktop-base`, and LXQt Debian branding leftovers.
-  - Debian swirl logos and vendor logos in `/usr/share/pixmaps` and `/usr/share/images/vendor-logos`.
-  - Debian LightDM background.
-  - All `.face` and `.face.icon` files from `/etc/skel`, `/root`, `/home/*`, `/usr/share/lightdm/faces`, and `/var/lib/AccountsService/icons`.
-  - All icon themes in `/usr/share/icons/*` **except** `Qogir*` and `hicolor` (required by the XDG Icon Theme specification & holds L-E-OS's own logo). A slim `Adwaita/symbolic` fallback is retained for GTK3/Firefox UI glyphs unless you pass `--remove-adwaita`.
+- **Bundles `Qogir` + `Qogir-Dark`** (capital `D`, whose symlinks point into `../Qogir/`) offline from upstream `vinceliuice/Qogir-icon-theme`; no network required during `lb build`. Refresh with `python3 scripts/build_qogir_bundle.py --fetch`.
+- **Removes Debian defaults:** wallpapers, desktop-base artwork, Debian swirl/vendor logos, Debian LightDM background, all `.face`/`.face.icon` avatars, and all icon themes in `/usr/share/icons/*` **except** `Qogir`, `Qogir-Dark`, and `hicolor` (plus slim `Adwaita/symbolic` unless `--remove-adwaita` is passed).
 
 ---
 
-### On which Device to install On?
-If your PC/Laptop is: 
-- Old including with 64-bit CPU
-- EOL (*End of Life*)
-- Supporting 64-bit CPU
--  Or Low Specs, such as 5 to 16GB Storage
-Can be Supported.
----
-### What's Unsupported
-Mainly, the OS Currently Supports 64-bit PCs, but if you have: 
-- 32-bit PC
-- PCs from 1995 to 2003
-Is Unsupported.
----
-### When i Will Get The 32-bit version
-The 32-bit Version will be used on the Next version `1.5`
----
+## Build on GitHub Actions & Publish Releases
+
+### Option 1 — Automated Release (Tag Push)
+```bash
+git tag v1.2
+git push origin v1.2
+```
+GitHub Actions builds **both** `full` and `lean` ISOs and publishes a Release marked **Latest** with `.iso` + `.sha256` files.
+
+### Option 2 — Manual Workflow Run
+Open **Actions → Build L-E-OS ISO (Debian 13 live-build) → Run workflow**. Choose `profile` (`both`, `full`, `lean`), optional `installer` / `remove_adwaita`, and `release_tag` (`v1.2`).
+
+## Build Locally
+
+```bash
+sudo apt update && sudo apt install live-build debootstrap squashfs-tools xorriso python3-pil python3-numpy
+
+cd l-e-os
+
+# Regenerate branding assets & Plymouth preview (no root needed)
+./build.sh --assets-only
+python3 scripts/preview_plymouth.py
+
+# Optional: refresh the bundled Qogir icon archive from upstream
+python3 scripts/build_qogir_bundle.py --fetch
+
+# Build FULL profile (LXQt Arch-Colors + Firefox ESR + Chromium)
+sudo ./build.sh --profile full
+
+# Build LEAN profile (LXQt Arch-Colors + Firefox ESR only)
+sudo ./build.sh --profile lean
+```
+
+*(Note: `live-build` requires root privileges & loop/chroot mounts, so ISO generation cannot run inside unprivileged container sandboxes.)*
+
 ### Quick QEMU Test (1 GB RAM simulation)
 
-First, make sure to Download the ISO from the Latest Version of L-E-OS [Here](https://github.com/ahmed153amer/l-e-os/releases)
+Download the ISO from [Releases](https://github.com/ahmed153amer/l-e-os/releases/latest) first:
+
 ```bash
 # UEFI boot (recommended — tests GRUB2 splash)
 qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
   -bios /usr/share/OVMF/OVMF_CODE.fd \
-  -cdrom L-E-OS-1.0-full-amd64.hybrid.iso -vga virtio
+  -cdrom L-E-OS-1.2-full-amd64.hybrid.iso -vga virtio
 
 # Legacy BIOS boot (tests ISOLINUX splash)
 qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
-  -cdrom L-E-OS-1.0-full-amd64.hybrid.iso -vga std
+  -cdrom L-E-OS-1.2-full-amd64.hybrid.iso -vga std
 ```
 
 ---
 
 ## License
 
-L-E-OS build scripts, configuration files, and custom branding assets are released under the **MIT License** (see `LICENSE`). Upstream packages installed during `live-build` (Debian 13, Linux kernel, LXQt, `Qogir-icon-theme`, Firefox ESR, Chromium) remain governed by their own respective licenses.
+L-E-OS build scripts, configuration files, and custom branding assets are released under the **MIT License** (see `LICENSE`). Upstream packages (Debian 13, Linux kernel, LXQt, Qogir icons, Firefox ESR, Chromium) retain their own licenses.

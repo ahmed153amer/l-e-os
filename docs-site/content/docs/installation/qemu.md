@@ -18,13 +18,13 @@ qemu-img create -f qcow2 leos-disk.qcow2 4G
 ```bash
 qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
   -bios /usr/share/OVMF/OVMF_CODE.fd \
-  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso -vga virtio
+  -cdrom L-E-OS-1.2-full-amd64.hybrid.iso -vga virtio
 ```
   {{< /tab >}}
   {{< tab name="Legacy BIOS Mode" >}}
 ```bash
 qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
-  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso -vga std
+  -cdrom L-E-OS-1.2-full-amd64.hybrid.iso -vga std
 ```
   {{< /tab >}}
 {{< /tabs >}}

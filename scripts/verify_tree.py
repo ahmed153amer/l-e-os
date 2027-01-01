@@ -77,7 +77,10 @@ for rel in [
     "config/includes.chroot/etc/xdg/lxqt/panel.conf",
     "config/includes.chroot/etc/xdg/lxqt/session.conf",
     "config/includes.chroot/etc/environment.d/50-l-e-os.conf",
-    "config/includes.chroot/usr/share/themes/L-E-OS-Plasma/openbox-3/themerc",
+    "config/includes.chroot/usr/share/themes/L-E-OS-Arch/openbox-3/themerc",
+    "config/includes.chroot/etc/gtk-3.0/settings.ini",
+    "config/includes.chroot/usr/share/l-e-os/qogir-themes.tar.xz",
+    "scripts/build_qogir_bundle.py",
     "config/includes.chroot/etc/xdg/pcmanfm-qt/lxqt/settings.conf",
     "config/includes.chroot/etc/default/zramswap",
     "config/includes.chroot/etc/sysctl.d/99-l-e-os.conf",
@@ -87,6 +90,8 @@ for rel in [
     "config/includes.chroot/usr/share/plymouth/themes/l-e-os/l-e-os.script",
     "config/package-lists/040-tools.list.chroot",
     "config/package-lists/050-calamares.list.chroot",
+    "config/includes.chroot/etc/calamares/modules/mount.conf",
+    "config/includes.chroot/etc/calamares/modules/users.conf",
     "config/includes.chroot/etc/calamares/settings.conf",
     "config/includes.chroot/etc/calamares/branding/l-e-os/branding.desc",
     "config/includes.chroot/etc/calamares/branding/l-e-os/stylesheet.qss",
@@ -111,6 +116,59 @@ ply_script = (ply_dir / "l-e-os.script").read_text()
 import re
 for img_name in sorted(set(re.findall(r'Image\("([^"]+)"\)', ply_script))):
     check((ply_dir / img_name).exists(), f"Plymouth script ref exists: {img_name}")
+
+# 7. v1.2 Desktop / Icon / Theme integrity
+lxqt_conf = (ROOT / "config/includes.chroot/etc/xdg/lxqt/lxqt.conf").read_text()
+check("theme=Arch-Colors" in lxqt_conf, "lxqt.conf selects Arch-Colors theme")
+check("icon_theme=Qogir-Dark" in lxqt_conf, "lxqt.conf selects Qogir-Dark icons")
+check("[Palette]" in lxqt_conf and "base_color=#052434" in lxqt_conf, "lxqt.conf applies Arch-Colors Qt palette")
+
+panel_conf = (ROOT / "config/includes.chroot/etc/xdg/lxqt/panel.conf").read_text()
+check("fancymenu" in panel_conf and "type=fancymenu" in panel_conf, "panel.conf uses LXQt default Fancy Menu")
+check(not any(l.strip().startswith(("mainmenu", "[mainmenu")) for l in panel_conf.splitlines()),
+      "panel.conf has no classic mainmenu override")
+check("buttonWidth=220" in panel_conf and "groupingEnabled=false" in panel_conf, "panel.conf uses default taskbar settings")
+
+hook0110 = (ROOT / "config/hooks/normal/0110-install-qogir-icons.hook.chroot").read_text()
+check("qogir-themes.tar.xz" in hook0110, "0110 hook extracts bundled Qogir archive offline")
+osrel = (ROOT / "config/includes.chroot/etc/os-release").read_text()
+check('VERSION_ID="1.2"' in osrel, "os-release is v1.2")
+workflow = (ROOT / ".github/workflows/build-iso.yml").read_text()
+check("L-E-OS-1.2-" in workflow, "build-iso.yml produces v1.2 ISOs")
+
+# Calamares 3.3.14 compatibility and firmware-independent GRUB modules.
+partition_conf = (ROOT / "config/includes.chroot/etc/calamares/modules/partition.conf").read_text()
+check(not any(line.strip().startswith("createHybridBootloaderLayout")
+              for line in partition_conf.splitlines()),
+      "partition.conf does not use unsupported createHybridBootloaderLayout")
+check("efi:" in partition_conf and 'mountPoint: "/boot/efi"' in partition_conf,
+      "partition.conf uses the Calamares 3.3 efi block")
+check(not any(line.strip().startswith("defaultPartitionTableType")
+              for line in partition_conf.splitlines()),
+      "partition.conf lets Calamares choose MBR for BIOS and GPT for UEFI")
+bootloader_conf = (ROOT / "config/includes.chroot/etc/calamares/modules/bootloader.conf").read_text()
+check('efiBootloaderId: "debian"' in bootloader_conf,
+      "bootloader.conf uses Debian's expected EFI bootloader ID")
+calamares_packages = (ROOT / "config/package-lists/050-calamares.list.chroot").read_text().splitlines()
+package_names = {line.strip() for line in calamares_packages
+                 if line.strip() and not line.lstrip().startswith("#")}
+check("grub-pc-bin" in package_names and "grub-efi-amd64-bin" in package_names,
+      "both BIOS and UEFI GRUB module packages are retained")
+check("grub-pc" not in package_names and "grub-efi-amd64" not in package_names,
+      "conflicting GRUB metapackages are not installed")
+check("qml6-module-qtquick" in package_names
+      and "qml6-module-qtquick-window" in package_names,
+      "Calamares QML slideshow runtime modules are explicitly installed")
+show_qml = (ROOT / "config/includes.chroot/etc/calamares/branding/l-e-os/show.qml").read_text()
+check("running: presentation.activatedInCalamares" in show_qml,
+      "slideshow timer follows Calamares activation state")
+check("presentation.currentSlide = 0" in show_qml,
+      "slideshow resets to the first slide on activation")
+settings_text = (ROOT / "config/includes.chroot/etc/calamares/settings.conf").read_text()
+exec_sequence = settings_text.split("- exec:", 1)[1].split("- show:", 1)[0]
+check(exec_sequence.index("  - mount") < exec_sequence.index("  - unpackfs")
+      < exec_sequence.index("  - removeuser") < exec_sequence.index("  - users"),
+      "mounts and live-account cleanup precede installed-account creation")
 
 print(f"\nSummary: {len(ERRORS)} error(s).")
 raise SystemExit(1 if ERRORS else 0)

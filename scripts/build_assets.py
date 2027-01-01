@@ -28,16 +28,16 @@ BOOT_ISO = ROOT / "config" / "bootloaders" / "isolinux"
 BOOT_GRUB = ROOT / "config" / "bootloaders" / "grub-pc"
 BOOT_SYSLINUX = ROOT / "config" / "bootloaders" / "syslinux_common"
 
-# L-E-OS / KDE-Plasma Breeze Palette
+# L-E-OS v1.2 / LXQt Arch-Colors Palette
 PALETTE = {
-    "deep_navy": (14, 23, 38),       # #0e1726
+    "deep_navy": (4, 27, 39),        # #041b27 (Arch-Colors panel)
     "plymouth_bg": (12, 18, 28),     # #0c121c (matte clean dark)
-    "slate_dark": (22, 35, 56),      # #162338
-    "plasma_cyan": (61, 174, 233),   # #3daee9
+    "slate_dark": (22, 38, 53),      # #162635 (Arch-Colors surface)
+    "plasma_cyan": (24, 153, 218),   # #1899da (Arch-Colors highlight)
     "plasma_blue": (29, 153, 243),   # #1d99f3
-    "ice_white": (239, 240, 241),    # #eff0f1
-    "muted_slate": (148, 169, 194),  # #94a9c2
-    "track_slate": (34, 48, 68),     # #223044
+    "ice_white": (215, 227, 230),    # #d7e3e6 (Arch-Colors text)
+    "muted_slate": (139, 169, 184),  # #8ba9b8 (Arch-Colors muted)
+    "track_slate": (0, 61, 91),      # #003d5b (Arch-Colors menu)
 }
 
 FONT_PATHS = {
@@ -131,7 +131,7 @@ def build_wordmark(logo_rgba: Image.Image, width: int = 920, height: int = 240) 
     draw.text((tx, 32), "L-E-OS", font=f_title, fill=PALETTE["ice_white"] + (255,))
     draw.rectangle([tx, 146, tx + 380, 150], fill=PALETTE["plasma_cyan"] + (255,))
     draw.text((tx, 162), "Low-End Operating System", font=f_sub, fill=PALETTE["plasma_cyan"] + (255,))
-    draw.text((tx, 198), "DEBIAN 13 (TRIXIE)  |  LXQT  |  1GB RAM / 4GB ROM", font=f_tag, fill=PALETTE["muted_slate"] + (235,))
+    draw.text((tx, 198), "DEBIAN 13 (TRIXIE)  |  LXQT ARCH-COLORS  |  1GB RAM / 4GB ROM", font=f_tag, fill=PALETTE["muted_slate"] + (235,))
     return canvas
 
 
@@ -244,7 +244,7 @@ def build_brand_sheet(
     grub_splash: Image.Image,
     out_path: Path,
 ) -> None:
-    """Create a crisp 1600x1120 brand kit overview sheet reflecting final v1.1 assets."""
+    """Create a crisp 1600x1120 brand kit overview sheet reflecting final v1.2 assets."""
     W, H = 1600, 1120
     sheet = Image.new("RGB", (W, H), PALETTE["deep_navy"])
     draw = ImageDraw.Draw(sheet)
@@ -254,12 +254,12 @@ def build_brand_sheet(
     f_body = load_font("regular", 14)
     f_mono = load_font("mono", 12)
 
-    # Header (keep v1.1)
+    # Header (v1.2 Arch-Colors)
     wm_small = wordmark.resize((440, int(440 * wordmark.height / wordmark.width)), Image.Resampling.LANCZOS)
     sheet.paste(wm_small, (42, 22), wm_small)
-    draw.text((W - 500, 40), "L-E-OS BRAND & ASSET SUITE  v1.1", font=f_h2, fill=PALETTE["plasma_cyan"])
-    draw.text((W - 500, 66), "Debian 13 (trixie) amd64 • LXQt KDE-Plasma • Qogir-Dark", font=f_body, fill=PALETTE["muted_slate"])
-    draw.text((W - 500, 88), "Open-Source • GitHub Actions live-build • 1.31 MB assets", font=f_mono, fill=PALETTE["ice_white"])
+    draw.text((W - 500, 40), "L-E-OS BRAND & ASSET SUITE  v1.2", font=f_h2, fill=PALETTE["plasma_cyan"])
+    draw.text((W - 500, 66), "Debian 13 (trixie) amd64 • LXQt Arch-Colors • Qogir-Dark", font=f_body, fill=PALETTE["muted_slate"])
+    draw.text((W - 500, 88), "Open-Source • GitHub Actions live-build • v1.2 assets", font=f_mono, fill=PALETTE["ice_white"])
     draw.line([42, 152, W - 42, 152], fill=(40, 64, 96), width=2)
 
     # Top-Left: Desktop Wallpaper
@@ -292,13 +292,13 @@ def build_brand_sheet(
     draw.text((rx + 246, 396), "Replaces Debian swirl + .face / .face.icon defaults", font=f_mono, fill=PALETTE["plasma_cyan"])
 
     # Palette swatches
-    draw.text((rx, 456), "COLOR SYSTEM (KDE-PLASMA / BREEZE)", font=f_h2, fill=PALETTE["ice_white"])
+    draw.text((rx, 456), "COLOR SYSTEM (LXQT ARCH-COLORS)", font=f_h2, fill=PALETTE["ice_white"])
     swatches = [
-        ("Deep Navy", "#0e1726", PALETTE["deep_navy"]),
-        ("Plymouth BG", "#0c121c", PALETTE["plymouth_bg"]),
-        ("Plasma Cyan", "#3daee9", PALETTE["plasma_cyan"]),
+        ("Arch Panel", "#041b27", PALETTE["deep_navy"]),
+        ("Arch Surface", "#162635", PALETTE["slate_dark"]),
+        ("Arch Blue", "#1899da", PALETTE["plasma_cyan"]),
         ("Status OK", "#75d9a8", (117, 217, 168)),
-        ("Ice White", "#eff0f1", PALETTE["ice_white"]),
+        ("Arch Text", "#d7e3e6", PALETTE["ice_white"]),
     ]
     sw_w = 138
     for idx, (name, hx, rgb) in enumerate(swatches):
@@ -407,8 +407,8 @@ def build_brand_sheet(
         ("DEBRANDING & ICONS", (117, 217, 168), [
             "• Debian wallpapers & swirl logos removed",
             "• LightDM Debian bg & .face/.face.icon gone",
-            "• Qogir-Dark installed from upstream GitHub",
-            "• Non-Qogir icons stripped (hicolor kept*)",
+            "• Qogir + Qogir-Dark bundled offline in ISO",
+            "• Arch-Colors theme + stock Fancy Menu panel",
         ]),
         ("TARGET & OPEN-SOURCE CI", PALETTE["ice_white"], [
             "• Debian 13 (trixie) amd64 • 1GB RAM / 4GB ROM",
@@ -526,7 +526,7 @@ def main() -> None:
     cal_w.paste(em_c, ((cw - 104) // 2, 34), em_c)
     f_ct = load_font("display", 32)
     f_cs = load_font("regular", 14)
-    ct = "L-E-OS 1.1"
+    ct = "L-E-OS 1.2"
     cs = "Low-End Operating System  •  Debian 13 (trixie)"
     ctw = cd.textbbox((0, 0), ct, font=f_ct)[2]
     csw = cd.textbbox((0, 0), cs, font=f_cs)[2]
@@ -548,7 +548,7 @@ def main() -> None:
         # Subtle top header bar + L-E-OS mini mark
         mini = logo.resize((26, 26), Image.Resampling.LANCZOS)
         im.paste(mini, (36, 24), mini)
-        d.text((72, 29), "L-E-OS 1.1", font=load_font("bold", 14), fill=PALETTE["ice_white"])
+        d.text((72, 29), "L-E-OS 1.2", font=load_font("bold", 14), fill=PALETTE["ice_white"])
         d.text((sw - 220, 31), "Debian 13 (trixie) amd64", font=load_font("regular", 12), fill=PALETTE["muted_slate"])
         d.line([36, 62, sw - 36, 62], fill=PALETTE["track_slate"], width=1)
         d.text((36, 82), title, font=f_sh, fill=PALETTE["ice_white"])
@@ -577,7 +577,7 @@ def main() -> None:
     s2.save(cal_dir / "slide-hardware.png", optimize=True)
 
     # Slide 3: LXQt Desktop & Qogir Icons
-    s3, d3 = new_slide("Clean LXQt Desktop", "KDE-Plasma visual theme with Qogir-Dark icons and zero Debian bloat.")
+    s3, d3 = new_slide("Clean LXQt Desktop", "Arch-Colors theme, stock LXQt Fancy Menu panel, bundled Qogir-Dark icons.")
     wp_thumb = center_crop_resize(wall, 370, 208)
     s3.paste(wp_thumb, (36, 156))
     # Minimal LXQt panel mockup on bottom of thumbnail
@@ -589,8 +589,8 @@ def main() -> None:
     # Right-side bullet list
     items = [
         ("Desktop", "LXQt (Qt6) — fast, low idle RAM"),
-        ("Theme", "KDE-Plasma / Breeze-inspired palette"),
-        ("Icons", "Qogir-Dark from upstream GitHub"),
+        ("Theme", "Arch-Colors from LXQt themes list"),
+        ("Icons", "Qogir-Dark bundled offline (no clone)"),
         ("Login", "Default LightDM + custom wave backdrop"),
         ("Extras", "lxqt-archiver, lximage-qt, screengrab"),
     ]
@@ -649,7 +649,7 @@ def main() -> None:
         strip.paste(im_s, (px, py))
     strip.save(ROOT / "assets/calamares-slideshow-preview.png", optimize=True)
 
-    # 7. Brand & Asset overview sheet (v1.1)
+    # 7. Brand & Asset overview sheet (v1.2)
     build_brand_sheet(wall, ldm_1080, logo, wordmark, iso_splash, grub_splash, ROOT / "assets" / "brand-sheet.png")
 
     # Size report

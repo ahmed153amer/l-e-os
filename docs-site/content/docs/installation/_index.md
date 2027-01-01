@@ -18,7 +18,7 @@ L-E-OS ships as a bootable **hybrid ISO** with the branded **Calamares 3.3** gra
 - **5-slide slideshow** showcasing hardware targets, desktop theme, included tools, and low-RAM tips.
 - **Realistic minimums** (`requiredStorage: 3.5 GB`, `requiredRam: 0.75 GB`) so 1 GB RAM hardware with ~900 MB usable RAM passes the check.
 - **No wasted swap partition** (`initialSwapChoice: none`) because `zram` (`zstd` 125%) is pre-enabled.
-- **Hybrid BIOS + UEFI layout** (`createHybridBootloaderLayout: true`) creates an **8 MiB `bios_grub`** partition + **250 MiB ESP** on GPT so `grub-install` succeeds on both Legacy BIOS and UEFI.
+- **Firmware-aware BIOS + UEFI partitioning:** Calamares 3.3.14 selects **msdos/MBR for BIOS/Legacy** and **GPT for UEFI**, with an EFI system partition in UEFI mode. The unsupported `createHybridBootloaderLayout` option is not used.
 - **Automatic cleanup:** removes `calamares`, `live-*` packages, live config drop-ins, and desktop installer shortcuts once installation completes.
 
 {{< img src="images/calamares-slideshow.png" alt="Calamares 3.3 5-slide slideshow preview" >}}

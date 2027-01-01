@@ -1,7 +1,7 @@
-PRETTY_NAME="L-E-OS 1.1 (Low-End Operating System)"
+PRETTY_NAME="L-E-OS 1.2 (Low-End Operating System)"
 NAME="L-E-OS"
-VERSION_ID="1.1"
-VERSION="1.1 (Debian 13 trixie base)"
+VERSION_ID="1.2"
+VERSION="1.2 (Debian 13 trixie base)"
 VERSION_CODENAME=trixie
 DEBIAN_VERSION_FULL=13.8
 ID=leos

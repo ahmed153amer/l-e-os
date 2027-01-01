@@ -1,40 +1,65 @@
 #!/bin/sh
 set -e
 
-echo "==> [L-E-OS] 0110: Installing Qogir + Qogir-Dark icon themes..."
-# Debian 13 (trixie) does not ship qogir-icon-theme in main (ITP Bug #1122966).
-# IMPORTANT: Upstream install.sh creates /usr/share/icons/Qogir-Dark (capital D)
-# whose symlinks point to ../Qogir/, so BOTH standard and dark variants MUST be installed!
+echo "==> [L-E-OS] 0110: Installing bundled Qogir + Qogir-Dark icon themes (offline, deterministic)..."
+# v1.2: Qogir is now shipped as a signed-off upstream archive inside the ISO tree
+# (config/includes.chroot/usr/share/l-e-os/qogir-themes.tar.xz) instead of being
+# git-cloned at build time. Chroot networking was the root cause of missing icons.
+# Upstream: https://github.com/vinceliuice/Qogir-icon-theme
+# IMPORTANT: Qogir-Dark (capital D) symlinks point into ../Qogir/, so BOTH
+# variants are extracted together from the same archive.
 
 ICON_DIR="/usr/share/icons"
+BUNDLE="/usr/share/l-e-os/qogir-themes.tar.xz"
 mkdir -p "$ICON_DIR"
 
-if [ -d "$ICON_DIR/Qogir-Dark" ] && [ -d "$ICON_DIR/Qogir" ]; then
-    echo "    [OK] Pre-staged Qogir + Qogir-Dark found in $ICON_DIR."
-elif command -v git >/dev/null 2>&1; then
-    TMP_QOGIR="$(mktemp -d /tmp/qogir-XXXXXX)"
-    echo "    Cloning Qogir-icon-theme (shallow)..."
-    if git clone --depth=1 https://github.com/vinceliuice/Qogir-icon-theme.git "$TMP_QOGIR"; then
-        # Install base Qogir (required symlink target for Qogir-Dark) + Qogir-Dark
-        (cd "$TMP_QOGIR" && ./install.sh -d "$ICON_DIR" -n Qogir -t default -c standard)
-        (cd "$TMP_QOGIR" && ./install.sh -d "$ICON_DIR" -n Qogir -t default -c dark)
-        # Drop cursors to save disk space on 4-5 GB ROM
-        rm -rf "$ICON_DIR/Qogir-cursors" "$ICON_DIR/Qogir-white-cursors" "$ICON_DIR/Qogir-Dark-cursors" "$ICON_DIR/Qogir-dark-cursors"
-        rm -rf "$TMP_QOGIR"
-        echo "    [OK] Qogir + Qogir-Dark installed successfully."
-    else
-        rm -rf "$TMP_QOGIR"
-        echo "    [WARN] Failed to clone Qogir-icon-theme (offline?). Falling back to hicolor." >&2
-    fi
+if [ -f "$BUNDLE" ]; then
+    tar -xJf "$BUNDLE" -C "$ICON_DIR"
+    rm -f "$BUNDLE"
+    rmdir /usr/share/l-e-os 2>/dev/null || true
+    echo "    [OK] Extracted bundled Qogir + Qogir-Dark."
 else
-    echo "    [WARN] git not available to fetch Qogir-icon-theme." >&2
+    echo "    [WARN] Bundled Qogir archive missing; attempting upstream clone fallback..." >&2
+    if command -v git >/dev/null 2>&1; then
+        TMP_QOGIR="$(mktemp -d /tmp/qogir-XXXXXX)"
+        if git clone --depth=1 https://github.com/vinceliuice/Qogir-icon-theme.git "$TMP_QOGIR"; then
+            (cd "$TMP_QOGIR" && ./install.sh -d "$ICON_DIR" -n Qogir -t default -c standard)
+            (cd "$TMP_QOGIR" && ./install.sh -d "$ICON_DIR" -n Qogir -t default -c dark)
+            echo "    [OK] Qogir + Qogir-Dark cloned from upstream (fallback)."
+        else
+            echo "    [ERROR] Unable to install Qogir icons (offline and no bundle)." >&2
+        fi
+        rm -rf "$TMP_QOGIR"
+    else
+        echo "    [ERROR] Unable to install Qogir icons (no bundle, no git)." >&2
+    fi
 fi
 
-# Refresh icon theme caches for Qogir, Qogir-Dark, and hicolor
+# Verify that both theme indexes and key icons are really present before 0120 runs
+for theme in Qogir Qogir-Dark; do
+    if [ ! -f "$ICON_DIR/$theme/index.theme" ]; then
+        echo "    [ERROR] Missing $ICON_DIR/$theme/index.theme" >&2
+        exit 1
+    fi
+done
+for icon in "22/apps/firefox-esr.svg" "22/apps/utilities-terminal.svg" "22/places/folder.svg"; do
+    if [ ! -e "$ICON_DIR/Qogir/$icon" ]; then
+        echo "    [WARN] Sample Qogir icon not found: $icon" >&2
+    fi
+done
+
+# Ensure hicolor XDG fallback index exists
+if [ ! -f "$ICON_DIR/hicolor/index.theme" ]; then
+    mkdir -p "$ICON_DIR/hicolor"
+    printf '[Icon Theme]\nName=Hicolor\nComment=Fallback icon theme\nDirectories=\n' > "$ICON_DIR/hicolor/index.theme"
+fi
+
+# Rebuild icon theme caches (Qt5/Qt6 and GTK3 both consult these)
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     for d in "$ICON_DIR/Qogir" "$ICON_DIR/Qogir-Dark" "$ICON_DIR/hicolor"; do
         if [ -d "$d" ]; then
             gtk-update-icon-cache -f -t "$d" 2>/dev/null || true
         fi
     done
+    echo "    [OK] GtkIconTheme caches refreshed."
 fi

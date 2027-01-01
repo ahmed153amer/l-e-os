@@ -62,7 +62,7 @@ if [ -d "$ICON_DIR" ]; then
         name="$(basename "$entry")"
         case "$name" in
             Qogir|Qogir-Dark|Qogir-dark|Qogir-Light|Qogir-light|hicolor)
-                # Keep Qogir icons (note capital D in Qogir-Dark!) + hicolor fallback
+                # Keep bundled Qogir icons (note capital D in Qogir-Dark!) + hicolor fallback
                 continue
                 ;;
             Adwaita)

@@ -1,4 +1,4 @@
-/* L-E-OS 1.1 Calamares 3.3 stylesheet — clean Deep Navy sidebar & readable buttons */
+/* L-E-OS 1.2 Calamares 3.3 stylesheet — clean Deep Navy sidebar & readable buttons */
 #sidebarApp {
     background-color: #0e1726;
     color: #eff0f1;

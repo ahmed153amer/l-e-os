@@ -60,7 +60,7 @@ if [[ "$PROFILE" != "full" && "$PROFILE" != "lean" ]]; then
     exit 1
 fi
 
-echo "==> L-E-OS v1.1 | Base: Debian 13 (trixie) amd64 | Profile: $PROFILE"
+echo "==> L-E-OS v1.2 | Base: Debian 13 (trixie) amd64 | Profile: $PROFILE"
 
 # 1. Regenerate branding assets unless --skip-assets passed
 if [[ "$SKIP_ASSETS" == "0" ]]; then
@@ -132,7 +132,7 @@ echo "==> Starting lb build..."
 lb build 2>&1 | tee "l-e-os-build-${PROFILE}.log"
 
 ISO_SRC="live-image-amd64.hybrid.iso"
-ISO_DST="L-E-OS-1.1-${PROFILE}-amd64.hybrid.iso"
+ISO_DST="L-E-OS-1.2-${PROFILE}-amd64.hybrid.iso"
 if [[ ! -f "$ISO_SRC" ]]; then
     ISO_SRC="$(find . -maxdepth 1 -type f -name '*.hybrid.iso' -printf '%f\n' | sort | head -n 1)"
 fi

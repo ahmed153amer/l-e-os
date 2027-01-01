@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-echo "==> [L-E-OS] 0100: Configuring OS identity, Plymouth, LightDM & low-RAM services..."
+echo "==> [L-E-OS] 0100: Configuring OS identity, Arch-Colors LXQt theme, default panel, Plymouth, LightDM & low-RAM services..."
 
 # Keep /usr/lib/os-release and /etc/os-release synchronized as L-E-OS
 if [ -f /etc/os-release ]; then
@@ -40,14 +40,14 @@ for svc in bluetooth.service cups.service cups-browsed.service ModemManager.serv
     fi
 done
 
-# Ensure LXQt KDE-Plasma theme exists in Debian 13 lxqt-themes
-if [ -d /usr/share/lxqt/themes/KDE-Plasma ]; then
-    echo "    [OK] Verified /usr/share/lxqt/themes/KDE-Plasma present."
-elif [ -d /usr/share/lxqt/themes/kde-plasma ]; then
-    ln -s /usr/share/lxqt/themes/kde-plasma /usr/share/lxqt/themes/KDE-Plasma
-    echo "    [OK] Aliased kde-plasma -> KDE-Plasma."
+# Ensure LXQt "Arch-Colors" theme + palette exist in Debian 13 lxqt-themes
+if [ -d /usr/share/lxqt/themes/Arch-Colors ] && [ -f /usr/share/lxqt/palettes/Arch-Colors ]; then
+    echo "    [OK] Verified Arch-Colors LXQt theme & palette present."
+elif [ -d /usr/share/lxqt/themes/arch-colors ]; then
+    ln -s /usr/share/lxqt/themes/arch-colors /usr/share/lxqt/themes/Arch-Colors
+    echo "    [OK] Aliased arch-colors -> Arch-Colors."
 else
-    echo "    [WARN] KDE-Plasma theme folder not found under /usr/share/lxqt/themes/."
+    echo "    [WARN] Arch-Colors theme folder not found under /usr/share/lxqt/themes/."
 fi
 
 # Override upstream calamares.desktop so it uses the L-E-OS logo icon (hide duplicate)
@@ -59,17 +59,17 @@ if [ -f /usr/share/applications/calamares.desktop ]; then
     fi
 fi
 
-# Apply L-E-OS-Plasma Openbox window titlebar theme (preserves all stock keybindings)
+# Apply L-E-OS-Arch Openbox window titlebar theme matching Arch-Colors (preserves all stock keybindings)
 for obxml in /etc/xdg/openbox/lxqt-rc.xml /etc/xdg/openbox/rc.xml; do
     if [ -f "$obxml" ]; then
         python3 -c "
 import re, pathlib
 p = pathlib.Path('$obxml')
 s = p.read_text()
-s2, n = re.subn(r'(<theme>\s*<name>)[^<]*(</name>)', r'\1L-E-OS-Plasma\2', s, count=1)
+s2, n = re.subn(r'(<theme>\s*<name>)[^<]*(</name>)', r'\1L-E-OS-Arch\2', s, count=1)
 if n:
     p.write_text(s2)
-    print('    [OK] Set Openbox theme L-E-OS-Plasma in', p)
+    print('    [OK] Set Openbox theme L-E-OS-Arch in', p)
 " || true
     fi
 done

@@ -10,10 +10,10 @@ sidebar: widget
 strings:
     productName:         "L-E-OS"
     shortProductName:    "L-E-OS"
-    version:             "1.1"
-    shortVersion:        "1.1"
-    versionedName:       "L-E-OS 1.1"
-    shortVersionedName:  "L-E-OS 1.1"
+    version:             "1.2"
+    shortVersion:        "1.2"
+    versionedName:       "L-E-OS 1.2"
+    shortVersionedName:  "L-E-OS 1.2"
     bootloaderEntryName: "L-E-OS"
 
 images:

@@ -3,39 +3,48 @@ title: Desktop & Theme
 weight: 4
 ---
 
-L-E-OS pairs **LXQt (Qt6)** with the **`KDE-Plasma`** theme, a custom flat dark Openbox titlebar theme, **Qogir-Dark** icons, stock **LightDM** with a custom backdrop, and a minimal **Plymouth** boot splash.
+L-E-OS v1.2 pairs **LXQt (Qt6)** with the official **`Arch-Colors`** theme from LXQt's themes list, upstream **default panel & Fancy Menu** configuration, a matching flat dark Openbox titlebar theme, offline-bundled **Qogir-Dark** icons, stock **LightDM** with a custom backdrop, and a minimal **Plymouth** boot splash.
 
-## Visual Palette
+## Visual Palette (LXQt Arch-Colors)
 
 | Role | Name | Hex |
 | :--- | :--- | :--- |
-| Primary Background | Deep Navy | `#0e1726` |
+| Panel / Menu Background | Arch Panel | `#041b27` |
+| Elevated Surface | Arch Surface | `#162635` |
+| Menu Header / Divider | Arch Menu | `#003d5b` |
+| Primary Accent | Arch Blue | `#1899da` |
 | Plymouth Matte BG | Plymouth BG | `#0c121c` |
-| Elevated Panel | Slate Dark | `#162338` |
-| Track / Divider | Track Slate | `#223044` |
-| Primary Accent | Plasma Cyan | `#3daee9` |
 | Started / OK State | Started Mint | `#75d9a8` |
-| Foreground Text | Ice White | `#eff0f1` |
-| Muted Text | Muted Slate | `#94a9c2` |
+| Foreground Text | Arch Text | `#d7e3e6` |
 
-## LXQt Panel (Taskbar)
+Applied in `/etc/xdg/lxqt/lxqt.conf` (`theme=Arch-Colors`, `[Palette]` matching `/usr/share/lxqt/palettes/Arch-Colors`) with `QT_QPA_PLATFORMTHEME=lxqt` so Qt6 applications inherit both the palette and `Qogir-Dark` icons.
 
-Configured in `/etc/xdg/lxqt/panel.conf` (and copied to `/etc/skel/.config/lxqt/panel.conf`):
+## LXQt Panel (Taskbar) & Start Menu
 
-- **Height:** `38 px`, `iconSize=22`, `opacity=95` — styled natively by the `KDE-Plasma` theme (no hardcoded pure-black override).
-- **Layout:** `mainmenu` (L-E-OS logo) → `quicklaunch` (`pcmanfm-qt`, `qterminal`, `firefox-esr`, `chromium` on `full`) → `taskbar` (`buttonWidth=180`) → expanding `spacer` → `statusnotifier` → `tray` → `volume` → `clock` (`HH:mm`) → `showdesktop`.
+`/etc/xdg/lxqt/panel.conf` uses Debian 13's **unmodified upstream `lxqt-panel` default layout** — no classic cascading `mainmenu`, no custom taskbar overrides:
+
+```
+plugins=fancymenu,desktopswitch,quicklaunch,taskbar,statusnotifier,tray,mount,volume,worldclock,showdesktop
+position=Bottom
+```
+
+- **Start menu:** `fancymenu` (LXQt's modern searchable Fancy Menu, with `filterClear=true`, `autoSel=true`).
+- **Taskbar:** default `buttonWidth=220`, `closeOnMiddleClick=true`, `groupingEnabled=false`.
+- **Quicklaunch:** `pcmanfm-qt`, `qterminal`, `firefox-esr`, and `chromium` on `full` (lean profile removes the Chromium slot in hook `0100`).
+- Copied to `/etc/skel/.config/lxqt/panel.conf` so the live user and newly created users get the identical default panel.
 
 ## Openbox Window Decorations
 
-The custom **`L-E-OS-Plasma`** Openbox theme (`/usr/share/themes/L-E-OS-Plasma/openbox-3/themerc`) replaces Openbox's default silver gradient titlebars with flat Deep Navy headers (`#162338`) and crisp Plasma Cyan (`#3daee9`) active borders while preserving all stock LXQt keybindings.
+The custom **`L-E-OS-Arch`** Openbox theme (`/usr/share/themes/L-E-OS-Arch/openbox-3/themerc`) matches the Arch-Colors palette (`#162635` active titlebar, `#1899da` active border) while preserving all stock LXQt keybindings.
 
-## Qogir-Dark Icon Theme
+## Qogir-Dark Icon Theme (Bundled Offline)
 
-Because Debian 13 does not ship `qogir-icon-theme` in `main`, hook `0110-install-qogir-icons.hook.chroot` installs upstream **`vinceliuice/Qogir-icon-theme`**:
+Debian 13 does not ship `qogir-icon-theme` in `main`. In v1.1, hook `0110` cloned upstream at build time, which could fail inside GitHub Actions' chroot and leave icons unloaded. **v1.2 fixes this permanently:**
 
-- Installs **both** `-c standard` (`Qogir`) and `-c dark` (`Qogir-Dark`) because `Qogir-Dark` symlinks into `../Qogir/`.
+- `config/includes.chroot/usr/share/l-e-os/qogir-themes.tar.xz` (3.5 MB) contains the complete **`Qogir` + `Qogir-Dark`** (capital `D`) trees generated from `vinceliuice/Qogir-icon-theme` by `scripts/build_qogir_bundle.py`.
+- Hook `0110-install-qogir-icons.hook.chroot` extracts the bundle offline, verifies both `index.theme` files and sample icons, checks for dangling symlinks, and refreshes `GtkIconTheme` caches. No network required.
 - `0120-remove-debian-defaults.hook.chroot` strips other icon themes while keeping `Qogir`, `Qogir-Dark`, and `hicolor` (plus minimal `Adwaita/symbolic` unless `--remove-adwaita` is passed).
-- Configured in `lxqt.conf`, `session.conf`, `pcmanfm-qt/lxqt/settings.conf`, and `gtk-3.0/settings.ini`.
+- `Qogir-Dark` is configured in `lxqt.conf`, `/etc/gtk-3.0/settings.ini`, `/etc/skel/.config/gtk-3.0/settings.ini`, `pcmanfm-qt/lxqt/settings.conf`, and copied to `/etc/skel/.config/lxqt/`.
 
 ## LightDM Login Screen
 

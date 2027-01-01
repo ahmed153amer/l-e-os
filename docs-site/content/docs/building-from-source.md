@@ -12,8 +12,8 @@ The repository includes `.github/workflows/build-iso.yml`:
 - **Push a version tag (`v*`)** to build both **`full`** and **`lean`** hybrid ISOs in parallel and automatically publish a GitHub Release marked **Latest** with `.iso` and `.sha256` assets:
 
 ```bash
-git tag v1.1
-git push origin v1.1
+git tag v1.2
+git push origin v1.2
 ```
 
 - **Manual run (`workflow_dispatch`):** go to **Actions → Build L-E-OS ISO (Debian 13 live-build) → Run workflow**, choose `profile` (`both`, `full`, or `lean`), optional `installer`, `remove_adwaita`, and optional `release_tag`.

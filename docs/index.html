@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>L-E-OS 1.1 — Low-End Operating System (Debian 13)</title>
+  <title>L-E-OS 1.2 — Low-End Operating System (Debian 13)</title>
   <meta name="description" content="L-E-OS is a lightweight open-source Linux distribution based on Debian 13 (trixie) amd64, supporting 1 GB RAM and 5–16 GB storage PCs with LXQt, Qogir-Dark icons, Calamares installer, and zRAM.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -44,7 +44,7 @@
       <a href="#top" class="flex items-center gap-2.5 text-base font-bold tracking-wide text-leos-text hover:text-white">
         <img src="assets/logo.png" alt="L-E-OS logo" class="h-7 w-7">
         <span>L-E-OS</span>
-        <span class="rounded-full border border-leos-cyan/30 bg-leos-cyan/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-leos-cyan">v1.1</span>
+        <span class="rounded-full border border-leos-cyan/30 bg-leos-cyan/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-leos-cyan">v1.2</span>
       </a>
 
       <button id="navToggle" type="button" aria-label="Toggle menu"
@@ -56,14 +56,14 @@
         <a href="#downloads" class="whitespace-nowrap text-sm font-medium text-leos-muted transition hover:text-leos-text">Download</a>
         <a href="#preview" class="whitespace-nowrap text-sm font-medium text-leos-muted transition hover:text-leos-text">Preview</a>
         <a href="#specs" class="whitespace-nowrap text-sm font-medium text-leos-muted transition hover:text-leos-text">Specs</a>
-        <a href="#changelog" class="whitespace-nowrap text-sm font-medium text-leos-muted transition hover:text-leos-text">v1.1 Notes</a>
+        <a href="#changelog" class="whitespace-nowrap text-sm font-medium text-leos-muted transition hover:text-leos-text">v1.2 Notes</a>
         <a href="#quickstart" class="whitespace-nowrap text-sm font-medium text-leos-muted transition hover:text-leos-text">Quick Start</a>
         <a href="guide/" class="whitespace-nowrap text-sm font-medium text-leos-muted transition hover:text-leos-text">Docs</a>
         <a href="https://github.com/ahmed153amer/l-e-os" target="_blank" rel="noopener" class="whitespace-nowrap text-sm font-medium text-leos-muted transition hover:text-leos-text">GitHub</a>
         <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ahmed153amer@gmail.com" target="_blank" rel="noopener" class="whitespace-nowrap text-sm font-medium text-leos-muted transition hover:text-leos-cyan">Contact Me via Gmail</a>
         <a href="https://github.com/ahmed153amer/l-e-os/releases/latest" target="_blank" rel="noopener"
            class="inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-md bg-leos-cyan px-3.5 py-1.5 text-sm font-semibold text-[#08121f] transition hover:bg-leos-hover">
-          <img src="assets/icons/run-dark.svg" alt="" class="h-4 w-4">
+          <img src="assets/icons/download-dark.svg" alt="" class="h-4 w-4">
           Get ISO
         </a>
       </nav>
@@ -91,7 +91,7 @@
             A super lightweight Debian 13 desktop supporting <strong class="font-semibold text-leos-text">1 GB RAM</strong> and
             <strong class="font-semibold text-leos-text">5–16 GB storage</strong>. Built reproducibly with
             <code class="rounded bg-leos-code/80 px-1.5 py-0.5 font-mono text-[13px] text-leos-text">live-build</code>,
-            powered by LXQt (<code class="rounded bg-leos-code/80 px-1.5 py-0.5 font-mono text-[13px] text-leos-text">KDE-Plasma</code>),
+            powered by LXQt (<code class="rounded bg-leos-code/80 px-1.5 py-0.5 font-mono text-[13px] text-leos-text">Arch-Colors</code>),
             <code class="rounded bg-leos-code/80 px-1.5 py-0.5 font-mono text-[13px] text-leos-text">Qogir-Dark</code> icons,
             <code class="rounded bg-leos-code/80 px-1.5 py-0.5 font-mono text-[13px] text-leos-text">zram</code> compression,
             and a branded Calamares installer.
@@ -100,8 +100,8 @@
           <div class="mb-7 flex flex-wrap gap-3">
             <a href="#downloads"
                class="inline-flex items-center justify-center gap-2 rounded-md bg-leos-cyan px-5 py-2.5 text-sm font-semibold text-[#08121f] transition hover:bg-leos-hover">
-              <img src="assets/icons/download-folder.svg" alt="" class="h-4 w-4">
-              Download L-E-OS v1.1
+              <img src="assets/icons/download-dark.svg" alt="" class="h-4 w-4">
+              Download L-E-OS v1.2
             </a>
             <a href="https://github.com/ahmed153amer/l-e-os" target="_blank" rel="noopener"
                class="inline-flex items-center justify-center gap-2 rounded-md border border-leos-strong bg-leos-panel/80 px-5 py-2.5 text-sm font-semibold text-leos-text transition hover:border-leos-cyan">
@@ -153,7 +153,7 @@
           <img src="assets/icons/desktop.svg" alt="" class="mt-0.5 h-9 w-9 shrink-0">
           <div>
             <div class="font-mono text-xl font-bold text-leos-text">LXQt + Qogir</div>
-            <div class="mt-0.5 text-xs text-leos-muted">KDE-Plasma theme • Qogir-Dark</div>
+            <div class="mt-0.5 text-xs text-leos-muted">Arch-Colors theme • Qogir-Dark</div>
           </div>
         </div>
         <div class="flex items-start gap-3.5 rounded-lg border border-leos-border bg-leos-surface p-5">
@@ -171,7 +171,7 @@
       <div class="mx-auto max-w-6xl px-6">
         <div class="mb-9 max-w-2xl">
           <div class="mb-2 font-mono text-xs uppercase tracking-widest text-leos-cyan">Downloads</div>
-          <h2 class="mb-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">Choose your L-E-OS v1.1 edition</h2>
+          <h2 class="mb-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">Choose your L-E-OS v1.2 edition</h2>
           <p class="text-leos-muted">Both hybrid ISOs are compiled automatically via GitHub Actions on Debian 13 (<code class="font-mono text-[13px] text-leos-text">trixie</code>) and include SHA-256 checksums.</p>
         </div>
 
@@ -184,7 +184,7 @@
                   <img src="assets/icons/firefox.svg" alt="Firefox ESR" class="h-8 w-8">
                   <img src="assets/icons/chromium.svg" alt="Chromium" class="h-8 w-8">
                 </div>
-                <h3 class="text-xl font-bold text-white">L-E-OS 1.1 Full</h3>
+                <h3 class="text-xl font-bold text-white">L-E-OS 1.2 Full</h3>
               </div>
               <span class="whitespace-nowrap rounded-full border border-leos-cyan/40 bg-leos-cyan/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-leos-cyan">Recommended</span>
             </div>
@@ -202,7 +202,7 @@
             <div class="mt-auto pt-2">
               <a href="https://github.com/ahmed153amer/l-e-os/releases/latest" target="_blank" rel="noopener"
                  class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-leos-cyan px-4 py-2.5 text-sm font-semibold text-[#08121f] transition hover:bg-leos-hover">
-                <img src="assets/icons/run-dark.svg" alt="" class="h-4 w-4">
+                <img src="assets/icons/download-dark.svg" alt="" class="h-4 w-4">
                 Download Full ISO (GitHub Releases)
               </a>
             </div>
@@ -213,7 +213,7 @@
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3">
                 <img src="assets/icons/firefox.svg" alt="Firefox ESR" class="h-8 w-8">
-                <h3 class="text-xl font-bold text-white">L-E-OS 1.1 Lean</h3>
+                <h3 class="text-xl font-bold text-white">L-E-OS 1.2 Lean</h3>
               </div>
               <span class="whitespace-nowrap rounded-full border border-leos-mint/40 bg-leos-mint/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-leos-mint">Smallest Footprint</span>
             </div>
@@ -231,7 +231,7 @@
             <div class="mt-auto pt-2">
               <a href="https://github.com/ahmed153amer/l-e-os/releases/latest" target="_blank" rel="noopener"
                  class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-leos-strong bg-leos-panel px-4 py-2.5 text-sm font-semibold text-leos-text transition hover:border-leos-cyan">
-                <img src="assets/icons/run-light.svg" alt="" class="h-4 w-4">
+                <img src="assets/icons/download-light.svg" alt="" class="h-4 w-4">
                 Download Lean ISO (GitHub Releases)
               </a>
             </div>
@@ -240,7 +240,7 @@
 
         <div class="mt-5 rounded-md border border-leos-border border-l-4 border-l-leos-cyan bg-leos-surface px-4 py-3.5 text-sm text-leos-muted">
           <strong class="text-leos-text">32-bit roadmap &amp; hardware note:</strong> Debian 13 (<code class="font-mono text-[13px] text-leos-text">trixie</code>) dropped official native 32-bit (<code class="font-mono text-[13px] text-leos-text">i386</code>) support,
-          so L-E-OS v1.1 targets <strong class="text-leos-text">64-bit (<code class="font-mono text-[13px]">amd64</code>)</strong> PCs.
+          so L-E-OS v1.2 targets <strong class="text-leos-text">64-bit (<code class="font-mono text-[13px]">amd64</code>)</strong> PCs.
           A <strong class="text-leos-text">32-bit edition is planned for v1.5</strong>. On 1 GB RAM machines, keep <strong class="text-leos-text">one GUI browser open at a time</strong>
           and boot in <strong class="text-leos-text">UEFI mode</strong> when available.
         </div>
@@ -278,10 +278,10 @@
 
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
           <figure class="md:col-span-2">
-            <img src="assets/brand-sheet.png" alt="L-E-OS v1.1 brand and asset overview sheet" data-lightbox
+            <img src="assets/brand-sheet.png" alt="L-E-OS v1.2 brand and asset overview sheet" data-lightbox
                  class="w-full cursor-zoom-in rounded-lg border border-leos-border bg-[#090f18] transition hover:border-leos-cyan">
             <figcaption class="mt-2 flex items-center justify-between text-xs">
-              <strong class="text-leos-text">Brand &amp; Asset Suite v1.1</strong>
+              <strong class="text-leos-text">Brand &amp; Asset Suite v1.2</strong>
               <span class="font-mono text-[11px] text-leos-dim">1600×1120 • palette, icons, boot &amp; LightDM</span>
             </figcaption>
           </figure>
@@ -309,15 +309,15 @@
                  class="w-full cursor-zoom-in rounded-lg border border-leos-border bg-[#090f18] transition hover:border-leos-cyan">
             <figcaption class="mt-2 flex items-center justify-between text-xs">
               <strong class="text-leos-text">Calamares 3.3 Branded Installer Slideshow</strong>
-              <span class="font-mono text-[11px] text-leos-dim">5 slides • hybrid BIOS/UEFI • auto-cleanup</span>
+              <span class="font-mono text-[11px] text-leos-dim">5 slides • firmware-aware BIOS/UEFI • auto-cleanup</span>
             </figcaption>
           </figure>
 
           <figure>
-            <img src="assets/wallpaper.jpg" alt="L-E-OS default LXQt KDE-Plasma desktop wallpaper" data-lightbox
+            <img src="assets/wallpaper.jpg" alt="L-E-OS default LXQt Arch-Colors desktop wallpaper" data-lightbox
                  class="w-full cursor-zoom-in rounded-lg border border-leos-border bg-[#090f18] transition hover:border-leos-cyan">
             <figcaption class="mt-2 flex items-center justify-between text-xs">
-              <strong class="text-leos-text">Desktop Wallpaper (KDE-Plasma)</strong>
+              <strong class="text-leos-text">Desktop Wallpaper (Arch-Colors)</strong>
               <span class="font-mono text-[11px] text-leos-dim">1920×1080 / 1366×768 / 1024×768</span>
             </figcaption>
           </figure>
@@ -413,9 +413,10 @@
             </div>
             <ul class="space-y-2 text-sm text-leos-muted">
               <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">lxqt-core</code> + <code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">openbox</code> (Qt6)</li>
-              <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">KDE-Plasma</code> LXQt theme</li>
-              <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">L-E-OS-Plasma</code> flat dark Openbox theme</li>
-              <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">Qogir-Dark</code> icons (+ <code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">Qogir</code> base)</li>
+              <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">Arch-Colors</code> LXQt theme + Qt palette</li>
+              <li>Stock LXQt default panel &amp; <code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">fancymenu</code> start menu</li>
+              <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">L-E-OS-Arch</code> flat dark Openbox theme</li>
+              <li>Bundled <code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">Qogir-Dark</code> + <code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">Qogir</code> icons (offline)</li>
               <li>Stock <code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">lightdm-gtk-greeter</code> + custom bg</li>
               <li><code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">lxqt-archiver</code>, <code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">lximage-qt</code>, <code class="rounded border border-leos-border bg-leos-code px-1.5 py-0.5 font-mono text-xs text-leos-text">screengrab</code></li>
             </ul>
@@ -504,11 +505,45 @@
       <div class="mx-auto max-w-6xl px-6">
         <div class="mb-9 max-w-2xl">
           <div class="mb-2 font-mono text-xs uppercase tracking-widest text-leos-cyan">Release Notes</div>
-          <h2 class="mb-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">What’s new in v1.1</h2>
-          <p class="text-leos-muted">Every fix below came directly from real VM boot &amp; Calamares install testing on L-E-OS v1.0.</p>
+          <h2 class="mb-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">What’s new in v1.2</h2>
+          <p class="text-leos-muted">Default LXQt taskbar &amp; start menu, offline-bundled Qogir icons, and the official Arch-Colors theme — built on the VM-tested v1.1 fixes.</p>
         </div>
 
         <div class="space-y-3">
+          <div class="flex items-start gap-4 rounded-lg border border-leos-cyan/40 bg-leos-surface px-5 py-4">
+            <img src="assets/icons/theme.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="text-leos-text">LXQt’s default taskbar &amp; Fancy Menu restored</strong>
+                <span class="rounded-full border border-leos-cyan/40 bg-leos-cyan/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-leos-cyan">PANEL</span>
+              </div>
+              <p class="mt-1 text-sm text-leos-muted">Replaced the classic cascading <code class="font-mono text-xs text-leos-text">mainmenu</code> and custom taskbar overrides with upstream Debian 13 <code class="font-mono text-xs text-leos-text">lxqt-panel</code> defaults: <code class="font-mono text-xs text-leos-text">fancymenu</code>, <code class="font-mono text-xs text-leos-text">desktopswitch</code>, <code class="font-mono text-xs text-leos-text">quicklaunch</code>, <code class="font-mono text-xs text-leos-text">taskbar</code> (220 px buttons, no grouping), <code class="font-mono text-xs text-leos-text">mount</code>, <code class="font-mono text-xs text-leos-text">worldclock</code>, tray, volume, and Show Desktop.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 rounded-lg border border-leos-mint/40 bg-leos-surface px-5 py-4">
+            <img src="assets/icons/icons.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="text-leos-text">Icons fixed for good — bundled Qogir offline</strong>
+                <span class="rounded-full border border-leos-mint/40 bg-leos-mint/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-leos-mint">ICONS</span>
+              </div>
+              <p class="mt-1 text-sm text-leos-muted">Full <code class="font-mono text-xs text-leos-text">Qogir</code> + <code class="font-mono text-xs text-leos-text">Qogir-Dark</code> themes now ship as a verified 3.5 MB archive inside the ISO and are extracted by hook <code class="font-mono text-xs text-leos-text">0110</code> — no build-time <code class="font-mono text-xs text-leos-text">git clone</code> that could fail in GitHub Actions. Added system-wide GTK3 settings, refreshed icon caches, and validated theme indexes and symlinks.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 rounded-lg border border-leos-cyan/40 bg-leos-surface px-5 py-4">
+            <img src="assets/icons/theme.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="text-leos-text">Official Arch-Colors theme &amp; refreshed v1.2 assets</strong>
+                <span class="rounded-full border border-leos-cyan/40 bg-leos-cyan/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-leos-cyan">THEMING</span>
+              </div>
+              <p class="mt-1 text-sm text-leos-muted">Selected <code class="font-mono text-xs text-leos-text">Arch-Colors</code> from LXQt’s official themes list plus its matching Qt palette (<code class="font-mono text-xs text-leos-text">#041b27</code> / <code class="font-mono text-xs text-leos-text">#162635</code> / <code class="font-mono text-xs text-leos-text">#1899da</code>), paired with a new <code class="font-mono text-xs text-leos-text">L-E-OS-Arch</code> Openbox titlebar theme and regenerated v1.2 boot, LightDM, Calamares, Plymouth, and brand-sheet artwork.</p>
+            </div>
+          </div>
+
+          <div class="pt-3 font-mono text-xs uppercase tracking-widest text-leos-muted">Earlier v1.1 fixes</div>
           <div class="flex items-start gap-4 rounded-lg border border-leos-border bg-leos-surface px-5 py-4">
             <img src="assets/icons/icons.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
             <div>
@@ -524,7 +559,7 @@
             <img src="assets/icons/theme.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <strong class="text-leos-text">New flat dark Openbox theme &amp; cleaned-up taskbar</strong>
+                <strong class="text-leos-text">v1.1: Flat dark Openbox theme &amp; taskbar cleanup</strong>
                 <span class="rounded-full border border-leos-cyan/40 bg-leos-cyan/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-leos-cyan">THEMING</span>
               </div>
               <p class="mt-1 text-sm text-leos-muted">Added <code class="font-mono text-xs text-leos-text">L-E-OS-Plasma</code> window decorations (replacing the silver default titlebars), removed the hardcoded pure-black panel override so <code class="font-mono text-xs text-leos-text">KDE-Plasma</code> styles the 38 px taskbar, added an expanding spacer, and pinned tray, volume, clock, and Show Desktop cleanly to the right.</p>
@@ -546,10 +581,10 @@
             <img src="assets/icons/storage.svg" alt="" class="mt-0.5 h-8 w-8 shrink-0">
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <strong class="text-leos-text">Fixed BIOS <code class="font-mono text-xs">grub-install</code> failure (exit code 1)</strong>
+                <strong class="text-leos-text">Calamares BIOS/UEFI configuration repair</strong>
                 <span class="rounded-full border border-leos-mint/40 bg-leos-mint/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-leos-mint">BOOTLOADER</span>
               </div>
-              <p class="mt-1 text-sm text-leos-muted">Enabled <code class="font-mono text-xs text-leos-text">createHybridBootloaderLayout: true</code> in Calamares <code class="font-mono text-xs text-leos-text">partition.conf</code> (8 MiB <code class="font-mono text-xs text-leos-text">bios_grub</code> + 250 MiB ESP on GPT) and added <code class="font-mono text-xs text-leos-text">grub-common</code> + <code class="font-mono text-xs text-leos-text">os-prober</code> so both Legacy BIOS and UEFI installations succeed reliably.</p>
+              <p class="mt-1 text-sm text-leos-muted">Updated Calamares 3.3.14 configuration with target mounts, firmware-aware partitioning, both GRUB module packages, and Debian’s EFI bootloader ID. The unsupported <code class="font-mono text-xs text-leos-text">createHybridBootloaderLayout</code> option was removed; full BIOS/UEFI installation testing is still required.</p>
             </div>
           </div>
 
@@ -573,7 +608,7 @@
         <div class="mb-9 max-w-2xl">
           <div class="mb-2 font-mono text-xs uppercase tracking-widest text-leos-cyan">Quick Start</div>
           <h2 class="mb-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">Boot, test, or build from source</h2>
-          <p class="text-leos-muted">Test L-E-OS v1.1 in QEMU on 1 GB RAM, flash to a USB stick, or rebuild your own customized ISO using Debian <code class="font-mono text-[13px] text-leos-text">live-build</code>.</p>
+          <p class="text-leos-muted">Test L-E-OS v1.2 in QEMU on 1 GB RAM, flash to a USB stick, or rebuild your own customized ISO using Debian <code class="font-mono text-[13px] text-leos-text">live-build</code>.</p>
         </div>
 
         <div class="mb-4 flex flex-wrap gap-2">
@@ -605,11 +640,11 @@
             <pre class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-[#d8e5f5]"># UEFI boot (recommended — tests GRUB2 splash)
 qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
   -bios /usr/share/OVMF/OVMF_CODE.fd \
-  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso -vga virtio
+  -cdrom L-E-OS-1.2-full-amd64.hybrid.iso -vga virtio
 
 # Legacy BIOS boot (tests ISOLINUX splash)
 qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
-  -cdrom L-E-OS-1.1-full-amd64.hybrid.iso -vga std</pre>
+  -cdrom L-E-OS-1.2-full-amd64.hybrid.iso -vga std</pre>
           </div>
         </div>
 
@@ -621,8 +656,8 @@ qemu-system-x86_64 -m 1024 -smp 2 -enable-kvm \
                 <img src="assets/icons/copy.svg" alt="" class="h-3.5 w-3.5"><span>Copy</span>
               </button>
             </div>
-            <pre class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-[#d8e5f5]">sha256sum -c L-E-OS-1.1-full-amd64.hybrid.iso.sha256
-sudo dd if=L-E-OS-1.1-full-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync</pre>
+            <pre class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-[#d8e5f5]">sha256sum -c L-E-OS-1.2-full-amd64.hybrid.iso.sha256
+sudo dd if=L-E-OS-1.2-full-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync</pre>
           </div>
         </div>
 
@@ -649,7 +684,7 @@ sudo ./build.sh --profile full   # or --profile lean</pre>
   <footer class="border-t border-leos-border bg-leos-code py-9 text-sm text-leos-muted">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6">
       <div>
-        <strong class="text-leos-text">L-E-OS 1.1</strong> — Low-End Operating System • Open-source under the
+        <strong class="text-leos-text">L-E-OS 1.2</strong> — Low-End Operating System • Open-source under the
         <a href="https://github.com/ahmed153amer/l-e-os/blob/main/LICENSE" target="_blank" rel="noopener" class="text-leos-cyan hover:text-leos-hover">MIT License</a>.
         Upstream Debian, LXQt, <a href="https://github.com/vinceliuice/Qogir-icon-theme" target="_blank" rel="noopener" class="text-leos-cyan hover:text-leos-hover">Qogir Icons</a>, and browser packages retain their respective licenses.
       </div>

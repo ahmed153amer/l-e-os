@@ -19,3 +19,6 @@ __pycache__/
 docs-site/public/
 docs-site/resources/
 _site/
+
+# Virtual disk images — keep out of Git
+*.qcow2

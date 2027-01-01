@@ -8,6 +8,7 @@ Presentation {
 
     function onActivate() {
         console.log("L-E-OS installer slideshow activated");
+        presentation.currentSlide = 0;
     }
 
     function onLeave() {
@@ -16,7 +17,7 @@ Presentation {
 
     Timer {
         interval: 7500
-        running: true
+        running: presentation.activatedInCalamares
         repeat: true
         onTriggered: presentation.goToNextSlide()
     }
@@ -40,7 +41,7 @@ Presentation {
                 }
 
                 Text {
-                    text: "Installing L-E-OS 1.1"
+                    text: "Installing L-E-OS 1.2"
                     color: "#eff0f1"
                     font.pixelSize: 24
                     font.bold: true
